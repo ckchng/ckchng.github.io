@@ -243,7 +243,8 @@ defaults:
 # -----------------------------------------------------------------------------
 
 jekyll-minifier:
-  exclude: ['robots.txt']
+  # Minifying site.css breaks custom properties used inside calc() for news thumbnails.
+  exclude: ['robots.txt', 'assets/research/site.css']
   uglifier_args:
     harmony: true
 
