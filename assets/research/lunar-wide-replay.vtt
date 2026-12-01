@@ -1,0 +1,20 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.850
+The proposal density covers a 180° × 180° search region.
+The red ring marks the query's ground-truth position.
+
+00:00:04.850 --> 00:00:07.600
+Eight patch matches trigger the first guided proposal.
+The inset shows the next candidate position.
+
+00:00:07.600 --> 00:00:13.850
+Guided sampling brings the rendered terrain into alignment
+with the craters in the orbital query.
+
+00:00:13.850 --> 00:00:15.850
+Candidate 14 has 88 geometrically consistent patch matches.
+
+00:00:15.850 --> 00:00:18.790
+SIFT and PnP refine the pose using 606 inliers.
+The final position error is 55.3 metres.

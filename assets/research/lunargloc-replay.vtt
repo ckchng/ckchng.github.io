@@ -1,0 +1,17 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.300
+The orbital query stays on the left.
+On the right, LunarGloc tests sampled viewpoints.
+
+00:00:03.300 --> 00:00:09.900
+Patch correspondences score the rendered candidates
+and guide the search toward better views.
+
+00:00:09.900 --> 00:00:16.500
+The search evaluates the remaining candidates.
+Candidate nine supplies the accepted match.
+
+00:00:16.500 --> 00:00:20.900
+After pose refinement, the estimated camera position
+is 38.4 meters from the reference position.

@@ -1,711 +1,554 @@
 <!DOCTYPE html>
 <html lang="en">
-
-  <!-- Head -->
-  <head>
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">    <!-- Metadata, OpenGraph and Schema.org -->
-    
-
-    <!-- Standard metadata -->
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>Publications | Chee-Kheng (CK)  Chng</title>
-    <meta name="author" content="Chee-Kheng (CK)  Chng">
-    <meta name="description" content="A simple, whitespace theme for academics. Based on [*folio](https://github.com/bogoli/-folio) design.
-">
-    <meta name="keywords" content="jekyll, jekyll-theme, academic-website, portfolio-website">
-
-
-    <!-- Bootstrap & MDB -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha256-DF7Zhf293AJxJNTmh5zhoYYIMs2oXitRfBjY+9L//AY=" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mdbootstrap@4.20.0/css/mdb.min.css" integrity="sha256-jpjYvU3G3N6nrrBwXJoVEYI/0zw8htfFnhT9ljN3JJw=" crossorigin="anonymous">
-
-    <!-- Bootstrap Table -->
-    <link defer rel="stylesheet" href="https://unpkg.com/bootstrap-table@1.21.4/dist/bootstrap-table.min.css">
-
-    <!-- Fonts & Icons -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" integrity="sha256-HtsXJanqjKTc8vVQjO4YMhiqFoXkfBsjBWcX91T1jr8=" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.1/css/academicons.min.css" integrity="sha256-i1+4qU2G2860dGGIOJscdC30s9beBXjFfzjWLjBRsBg=" crossorigin="anonymous">
-    <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons">
-
-    <!-- Code Syntax Highlighting -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jwarby/jekyll-pygments-themes@master/github.css" media="" id="highlight_theme_light">
-
-    
-
-    <!-- Styles -->
-    
-    <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%E2%9A%9B%EF%B8%8F&lt;/text&gt;&lt;/svg&gt;">
-    
-    <link rel="stylesheet" href="/assets/css/main.css">
-    <link rel="canonical" href="https://ckchng.github.io/publications/">
-
-    <!-- Dark Mode -->
-    
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jwarby/jekyll-pygments-themes@master/native.css" media="none" id="highlight_theme_dark">
-
-    <script src="/assets/js/theme.js"></script>
-    <script src="/assets/js/dark_mode.js"></script>
-    
-
-  </head>
-
-  <!-- Body -->
-  <body class="fixed-top-nav ">
-
-    <!-- Header -->
-    <header>
-
-      <!-- Nav Bar -->
-      <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top">
-        <div class="container">
-          <a class="navbar-brand title font-weight-lighter" href="/"><span class="font-weight-bold">Chee-Kheng (CK) </span>Chng</a>
-          <!-- Navbar Toggle -->
-          <button class="navbar-toggler collapsed ml-auto" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="sr-only">Toggle navigation</span>
-            <span class="icon-bar top-bar"></span>
-            <span class="icon-bar middle-bar"></span>
-            <span class="icon-bar bottom-bar"></span>
-          </button>
-
-          <div class="collapse navbar-collapse text-right" id="navbarNav">
-            <ul class="navbar-nav ml-auto flex-nowrap">
-
-              <!-- About -->
-              <li class="nav-item ">
-                <a class="nav-link" href="/">About</a>
-              </li>
-              <!-- -->
-              
-
-              <!-- Other pages -->
-              <li class="nav-item active">
-                <a class="nav-link" href="/publications/">Publications<span class="sr-only">(current)</span></a>
-              </li>
-              <li class="nav-item ">
-                <a class="nav-link" href="/cv/">CV</a>
-              </li>
-
-              <!-- Toogle theme mode -->
-              <li class="toggle-container">
-                <button id="light-toggle" title="Change theme">
-                  <i class="fas fa-moon"></i>
-                  <i class="fas fa-sun"></i>
-                </button>
-              </li>
-            </ul>
-          </div>
-        </div>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Publications</title>
+  <meta name="description" content="Publications and preprints by Chee-Kheng Chng in computer vision, lunar localization, and space domain awareness.">
+  <meta property="og:title" content="Publications">
+  <meta property="og:description" content="Publications and preprints by Chee-Kheng Chng in computer vision, lunar localization, and space domain awareness.">
+  <meta property="og:image" content="https://ckchng.github.io/assets/research/moon.webp">
+  <link rel="canonical" href="https://ckchng.github.io/publications/">
+  <link rel="stylesheet" href="/assets/research/site.css?v=15">
+  <script src="/assets/research/site.js?v=8" defer></script>
+</head>
+<body class="light">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="/">CK<span>.</span> Chng</a>
+      <nav aria-label="Main navigation">
+        <a href="/#research">Research</a>
+        <a href="/#news">News</a>
+        <a href="/publications/" aria-current="page">Publications</a>
+        <a class="nav-cv" href="/cv/">CV</a>
       </nav>
+    </div>
+  </header>
+  <main id="main"><div class="wrap section reading">
+  <header class="page-intro">
+    <h1>Publications</h1>
+    <p>Journal articles, conference papers, and preprints.</p>
+    <a class="text-link" href="https://scholar.google.com/citations?user=ca90ZhoAAAAJ" rel="external nofollow noopener" target="_blank">Google Scholar</a>
+  </header>
 
-      <!-- Scrolling Progress Bar -->
-      <progress id="progress" value="0">
-        <div class="progress-container">
-          <span class="progress-bar"></span>
-        </div>
-      </progress>
-    </header>
-
-
-    <!-- Content -->
-    <div class="container mt-5">
-      
-        <!-- page.html -->
-        <div class="post">
-
-          <header class="post-header">
-            <h1 class="post-title">Publications</h1>
-            <p class="post-description"></p>
-          </header>
-
-          <article>
-            <!-- _pages/publications.md -->
-<div class="publications">
-  <h2 class="year">2023</h2>
-  <ol class="bibliography"><li>
-<!-- _layouts/bib.html -->
-      <div class="row">
-        <div class="col-sm-2 abbr"></div>
-
-        <!-- Entry bib key -->
-        <div id="chng2023rosia" class="col-sm-8">
-        <!-- Title -->
-        <div class="title">ROSIA: Rotation-Search-Based Star Identification Algorithm</div>
-        <!-- Author -->
-        <div class="author">
-        
-
-        <em>Chee-Kheng Chng</em>, Alvaro Parra Bustos, Benjamin McCarthy, and
-          <span class="more-authors" title="click to view 1 more author" onclick="
-                var element = $(this);
-                element.attr('title', '');
-                var more_authors_text = element.text() == '1 more author' ? 'Tat-Jun Chin' : '1 more author';
-                var cursorPosition = 0;
-                var textAdder = setInterval(function(){
-                  element.text(more_authors_text.substring(0, cursorPosition + 1));
-                  if (++cursorPosition == more_authors_text.length){
-                    clearInterval(textAdder);
-                  }
-              }, '10');
-              ">1 more author</span>
-</div>
-
-        <!-- Journal/Book title and date -->
-        
-        
-        <div class="periodical">
-          <em>IEEE Transactions on Aerospace and Electronic Systems</em>, 2023
-        </div>
-        <div class="periodical">
-          
-        </div>
-
-          <!-- Links/Buttons -->
-          <div class="links">
-            <a class="bibtex btn btn-sm z-depth-0" role="button">Bib</a>
-            <a href="https://arxiv.org/abs/2210.00429" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">HTML</a>
-            <a href="https://github.com/ckchng/ROSIA" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">Code</a>
-          </div>
-          
-          <div class="badges">
-            <span class="altmetric-embed" data-hide-no-mentions="true" data-hide-less-than="15" data-badge-type="2" data-badge-popover="right"></span>
-              <span class="__dimensions_badge_embed__" data-pmid="" data-hide-zero-citations="true" data-style="small_rectangle" data-legend="hover-right" style="margin-bottom: 3px;"></span>
-          </div>
-
-          <!-- Hidden bibtex block -->
-          <div class="bibtex hidden">
-            <figure class="highlight"><pre><code class="language-bibtex" data-lang="bibtex"><span class="nc">@article</span><span class="p">{</span><span class="nl">chng2023rosia</span><span class="p">,</span>
-  <span class="na">title</span> <span class="p">=</span> <span class="s">{ROSIA: Rotation-Search-Based Star Identification Algorithm}</span><span class="p">,</span>
-  <span class="na">author</span> <span class="p">=</span> <span class="s">{Chng, Chee-Kheng and Bustos, Alvaro Parra and McCarthy, Benjamin and Chin, Tat-Jun}</span><span class="p">,</span>
-  <span class="na">journal</span> <span class="p">=</span> <span class="s">{IEEE Transactions on Aerospace and Electronic Systems}</span><span class="p">,</span>
-  <span class="na">year</span> <span class="p">=</span> <span class="s">{2023}</span><span class="p">,</span>
-  <span class="na">publisher</span> <span class="p">=</span> <span class="s">{IEEE}</span><span class="p">,</span>
-  <span class="na">dimensions</span> <span class="p">=</span> <span class="s">{true}</span><span class="p">,</span>
-<span class="p">}</span></code></pre></figure>
-          </div>
-        </div>
-      </div>
-</li></ol>
-
-  <h2 class="year">2022</h2>
-  <ol class="bibliography"><li>
-<!-- _layouts/bib.html -->
-      <div class="row">
-        <div class="col-sm-2 abbr"></div>
-
-        <!-- Entry bib key -->
-        <div id="chng2022globally" class="col-sm-8">
-        <!-- Title -->
-        <div class="title">Globally optimal shape and spin pole determination with light-curve inversion</div>
-        <!-- Author -->
-        <div class="author">
-        
-
-        <em>Chee-Kheng Chng</em>, Michele Sasdelli, and Tat-Jun Chin</div>
-
-        <!-- Journal/Book title and date -->
-        
-        
-        <div class="periodical">
-          <em>Monthly Notices of the Royal Astronomical Society</em>, 2022
-        </div>
-        <div class="periodical">
-          
-        </div>
-
-          <!-- Links/Buttons -->
-          <div class="links">
-            <a class="bibtex btn btn-sm z-depth-0" role="button">Bib</a>
-          </div>
-          
-          <div class="badges">
-            <span class="altmetric-embed" data-hide-no-mentions="true" data-hide-less-than="15" data-badge-type="2" data-badge-popover="right"></span>
-              <span class="__dimensions_badge_embed__" data-pmid="" data-hide-zero-citations="true" data-style="small_rectangle" data-legend="hover-right" style="margin-bottom: 3px;"></span>
-          </div>
-
-          <!-- Hidden bibtex block -->
-          <div class="bibtex hidden">
-            <figure class="highlight"><pre><code class="language-bibtex" data-lang="bibtex"><span class="nc">@article</span><span class="p">{</span><span class="nl">chng2022globally</span><span class="p">,</span>
-  <span class="na">title</span> <span class="p">=</span> <span class="s">{Globally optimal shape and spin pole determination with light-curve inversion}</span><span class="p">,</span>
-  <span class="na">author</span> <span class="p">=</span> <span class="s">{Chng, Chee-Kheng and Sasdelli, Michele and Chin, Tat-Jun}</span><span class="p">,</span>
-  <span class="na">journal</span> <span class="p">=</span> <span class="s">{Monthly Notices of the Royal Astronomical Society}</span><span class="p">,</span>
-  <span class="na">volume</span> <span class="p">=</span> <span class="s">{513}</span><span class="p">,</span>
-  <span class="na">number</span> <span class="p">=</span> <span class="s">{1}</span><span class="p">,</span>
-  <span class="na">pages</span> <span class="p">=</span> <span class="s">{311--332}</span><span class="p">,</span>
-  <span class="na">year</span> <span class="p">=</span> <span class="s">{2022}</span><span class="p">,</span>
-  <span class="na">publisher</span> <span class="p">=</span> <span class="s">{Oxford University Press}</span><span class="p">,</span>
-  <span class="na">dimensions</span> <span class="p">=</span> <span class="s">{true}</span><span class="p">,</span>
-<span class="p">}</span></code></pre></figure>
-          </div>
-        </div>
-      </div>
-</li></ol>
-
-  <h2 class="year">2020</h2>
-  <ol class="bibliography">
-<li>
-<!-- _layouts/bib.html -->
-      <div class="row">
-        <div class="col-sm-2 abbr"></div>
-
-        <!-- Entry bib key -->
-        <div id="chng2020monocular" class="col-sm-8">
-        <!-- Title -->
-        <div class="title">Monocular rotational odometry with incremental rotation averaging and loop closure</div>
-        <!-- Author -->
-        <div class="author">
-        
-
-        <em>Chee-Kheng Chng</em>, Alvaro Parra, Tat-Jun Chin, and
-          <span class="more-authors" title="click to view 1 more author" onclick="
-                var element = $(this);
-                element.attr('title', '');
-                var more_authors_text = element.text() == '1 more author' ? 'Yasir Latif' : '1 more author';
-                var cursorPosition = 0;
-                var textAdder = setInterval(function(){
-                  element.text(more_authors_text.substring(0, cursorPosition + 1));
-                  if (++cursorPosition == more_authors_text.length){
-                    clearInterval(textAdder);
-                  }
-              }, '10');
-              ">1 more author</span>
-</div>
-
-        <!-- Journal/Book title and date -->
-        
-        
-        <div class="periodical">
-          <em>In 2020 Digital Image Computing: Techniques and Applications (DICTA)</em>, 2020
-        </div>
-        <div class="periodical">
-          
-        </div>
-
-          <!-- Links/Buttons -->
-          <div class="links">
-            <a class="bibtex btn btn-sm z-depth-0" role="button">Bib</a>
-            <a href="https://arxiv.org/pdf/2010.01872.pdf" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">HTML</a>
-            <a href="https://github.com/ckchng/MRO" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">Code</a>
-          </div>
-          
-          <div class="badges">
-            <span class="altmetric-embed" data-hide-no-mentions="true" data-hide-less-than="15" data-badge-type="2" data-badge-popover="right"></span>
-              <span class="__dimensions_badge_embed__" data-pmid="" data-hide-zero-citations="true" data-style="small_rectangle" data-legend="hover-right" style="margin-bottom: 3px;"></span>
-          </div>
-
-          <!-- Hidden bibtex block -->
-          <div class="bibtex hidden">
-            <figure class="highlight"><pre><code class="language-bibtex" data-lang="bibtex"><span class="nc">@inproceedings</span><span class="p">{</span><span class="nl">chng2020monocular</span><span class="p">,</span>
-  <span class="na">title</span> <span class="p">=</span> <span class="s">{Monocular rotational odometry with incremental rotation averaging and loop closure}</span><span class="p">,</span>
-  <span class="na">author</span> <span class="p">=</span> <span class="s">{Chng, Chee-Kheng and Parra, Alvaro and Chin, Tat-Jun and Latif, Yasir}</span><span class="p">,</span>
-  <span class="na">booktitle</span> <span class="p">=</span> <span class="s">{2020 Digital Image Computing: Techniques and Applications (DICTA)}</span><span class="p">,</span>
-  <span class="na">pages</span> <span class="p">=</span> <span class="s">{1--8}</span><span class="p">,</span>
-  <span class="na">year</span> <span class="p">=</span> <span class="s">{2020}</span><span class="p">,</span>
-  <span class="na">organization</span> <span class="p">=</span> <span class="s">{IEEE}</span><span class="p">,</span>
-  <span class="na">dimensions</span> <span class="p">=</span> <span class="s">{true}</span><span class="p">,</span>
-<span class="p">}</span></code></pre></figure>
-          </div>
-        </div>
-      </div>
-</li>
-<li>
-<!-- _layouts/bib.html -->
-      <div class="row">
-        <div class="col-sm-2 abbr"></div>
-
-        <!-- Entry bib key -->
-        <div id="chng2020total" class="col-sm-8">
-        <!-- Title -->
-        <div class="title">Total-text: toward orientation robustness in scene text detection</div>
-        <!-- Author -->
-        <div class="author">
-        
-
-        <em>Chee-Kheng Chng</em>, Chee Seng Chan, and Cheng-Lin Liu</div>
-
-        <!-- Journal/Book title and date -->
-        
-        
-        <div class="periodical">
-          <em>International Journal on Document Analysis and Recognition (IJDAR)</em>, 2020
-        </div>
-        <div class="periodical">
-          
-        </div>
-
-          <!-- Links/Buttons -->
-          <div class="links">
-            <a class="bibtex btn btn-sm z-depth-0" role="button">Bib</a>
-            <a href="https://github.com/cs-chan/Total-Text-Dataset" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">Website</a>
-          </div>
-          
-          <div class="badges">
-            <span class="altmetric-embed" data-hide-no-mentions="true" data-hide-less-than="15" data-badge-type="2" data-badge-popover="right"></span>
-              <span class="__dimensions_badge_embed__" data-pmid="" data-hide-zero-citations="true" data-style="small_rectangle" data-legend="hover-right" style="margin-bottom: 3px;"></span>
-          </div>
-
-          <!-- Hidden bibtex block -->
-          <div class="bibtex hidden">
-            <figure class="highlight"><pre><code class="language-bibtex" data-lang="bibtex"><span class="nc">@article</span><span class="p">{</span><span class="nl">chng2020total</span><span class="p">,</span>
-  <span class="na">title</span> <span class="p">=</span> <span class="s">{Total-text: toward orientation robustness in scene text detection}</span><span class="p">,</span>
-  <span class="na">author</span> <span class="p">=</span> <span class="s">{Chng, Chee-Kheng and Chan, Chee Seng and Liu, Cheng-Lin}</span><span class="p">,</span>
-  <span class="na">journal</span> <span class="p">=</span> <span class="s">{International Journal on Document Analysis and Recognition (IJDAR)}</span><span class="p">,</span>
-  <span class="na">volume</span> <span class="p">=</span> <span class="s">{23}</span><span class="p">,</span>
-  <span class="na">number</span> <span class="p">=</span> <span class="s">{1}</span><span class="p">,</span>
-  <span class="na">pages</span> <span class="p">=</span> <span class="s">{31--52}</span><span class="p">,</span>
-  <span class="na">year</span> <span class="p">=</span> <span class="s">{2020}</span><span class="p">,</span>
-  <span class="na">publisher</span> <span class="p">=</span> <span class="s">{Springer}</span><span class="p">,</span>
-  <span class="na">dimensions</span> <span class="p">=</span> <span class="s">{true}</span>
-<span class="p">}</span></code></pre></figure>
-          </div>
-        </div>
-      </div>
-</li>
-</ol>
-
-  <h2 class="year">2019</h2>
-  <ol class="bibliography">
-<li>
-<!-- _layouts/bib.html -->
-      <div class="row">
-        <div class="col-sm-2 abbr"></div>
-
-        <!-- Entry bib key -->
-        <div id="chng2019icdar2019" class="col-sm-8">
-        <!-- Title -->
-        <div class="title">Icdar2019 robust reading challenge on arbitrary-shaped text-rrc-art</div>
-        <!-- Author -->
-        <div class="author">
-        
-
-        <em>Chee-Kheng Chng</em>, Yuliang Liu, Yipeng Sun, and
-          <span class="more-authors" title="click to view 8 more authors" onclick="
-                var element = $(this);
-                element.attr('title', '');
-                var more_authors_text = element.text() == '8 more authors' ? 'Chun Chet Ng, Canjie Luo, Zihan Ni, ChuanMing Fang, Shuaitao Zhang, Junyu Han, Errui Ding,  others' : '8 more authors';
-                var cursorPosition = 0;
-                var textAdder = setInterval(function(){
-                  element.text(more_authors_text.substring(0, cursorPosition + 1));
-                  if (++cursorPosition == more_authors_text.length){
-                    clearInterval(textAdder);
-                  }
-              }, '10');
-              ">8 more authors</span>
-</div>
-
-        <!-- Journal/Book title and date -->
-        
-        
-        <div class="periodical">
-          <em>In 2019 International Conference on Document Analysis and Recognition (ICDAR)</em>, 2019
-        </div>
-        <div class="periodical">
-          
-        </div>
-
-          <!-- Links/Buttons -->
-          <div class="links">
-            <a class="bibtex btn btn-sm z-depth-0" role="button">Bib</a>
-            <a href="https://arxiv.org/pdf/1909.07145.pdf" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">HTML</a>
-            <a href="https://rrc.cvc.uab.es/?ch=14" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">Website</a>
-          </div>
-          
-          <div class="badges">
-            <span class="altmetric-embed" data-hide-no-mentions="true" data-hide-less-than="15" data-badge-type="2" data-badge-popover="right"></span>
-              <span class="__dimensions_badge_embed__" data-pmid="" data-hide-zero-citations="true" data-style="small_rectangle" data-legend="hover-right" style="margin-bottom: 3px;"></span>
-          </div>
-
-          <!-- Hidden bibtex block -->
-          <div class="bibtex hidden">
-            <figure class="highlight"><pre><code class="language-bibtex" data-lang="bibtex"><span class="nc">@inproceedings</span><span class="p">{</span><span class="nl">chng2019icdar2019</span><span class="p">,</span>
-  <span class="na">title</span> <span class="p">=</span> <span class="s">{Icdar2019 robust reading challenge on arbitrary-shaped text-rrc-art}</span><span class="p">,</span>
-  <span class="na">author</span> <span class="p">=</span> <span class="s">{Chng, Chee-Kheng and Liu, Yuliang and Sun, Yipeng and Ng, Chun Chet and Luo, Canjie and Ni, Zihan and Fang, ChuanMing and Zhang, Shuaitao and Han, Junyu and Ding, Errui and others}</span><span class="p">,</span>
-  <span class="na">booktitle</span> <span class="p">=</span> <span class="s">{2019 International Conference on Document Analysis and Recognition (ICDAR)}</span><span class="p">,</span>
-  <span class="na">pages</span> <span class="p">=</span> <span class="s">{1571--1576}</span><span class="p">,</span>
-  <span class="na">year</span> <span class="p">=</span> <span class="s">{2019}</span><span class="p">,</span>
-  <span class="na">organization</span> <span class="p">=</span> <span class="s">{IEEE}</span><span class="p">,</span>
-  <span class="na">dimensions</span> <span class="p">=</span> <span class="s">{true}</span>
-<span class="p">}</span></code></pre></figure>
-          </div>
-        </div>
-      </div>
-</li>
-<li>
-<!-- _layouts/bib.html -->
-      <div class="row">
-        <div class="col-sm-2 abbr"></div>
-
-        <!-- Entry bib key -->
-        <div id="sun2019icdar" class="col-sm-8">
-        <!-- Title -->
-        <div class="title">Icdar 2019 competition on large-scale street view text with partial labeling-rrc-lsvt</div>
-        <!-- Author -->
-        <div class="author">
-        
-
-        Yipeng Sun, Zihan Ni, <em>Chee-Kheng Chng</em>, and
-          <span class="more-authors" title="click to view 8 more authors" onclick="
-                var element = $(this);
-                element.attr('title', '');
-                var more_authors_text = element.text() == '8 more authors' ? 'Yuliang Liu, Canjie Luo, Chun Chet Ng, Junyu Han, Errui Ding, Jingtuo Liu, Dimosthenis Karatzas,  others' : '8 more authors';
-                var cursorPosition = 0;
-                var textAdder = setInterval(function(){
-                  element.text(more_authors_text.substring(0, cursorPosition + 1));
-                  if (++cursorPosition == more_authors_text.length){
-                    clearInterval(textAdder);
-                  }
-              }, '10');
-              ">8 more authors</span>
-</div>
-
-        <!-- Journal/Book title and date -->
-        
-        
-        <div class="periodical">
-          <em>In 2019 International Conference on Document Analysis and Recognition (ICDAR)</em>, 2019
-        </div>
-        <div class="periodical">
-          
-        </div>
-
-          <!-- Links/Buttons -->
-          <div class="links">
-            <a class="bibtex btn btn-sm z-depth-0" role="button">Bib</a>
-            <a href="https://arxiv.org/pdf/1909.07741.pdf" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">HTML</a>
-            <a href="https://rrc.cvc.uab.es/?ch=16" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">Website</a>
-          </div>
-          
-          <div class="badges">
-            <span class="altmetric-embed" data-hide-no-mentions="true" data-hide-less-than="15" data-badge-type="2" data-badge-popover="right"></span>
-              <span class="__dimensions_badge_embed__" data-pmid="" data-hide-zero-citations="true" data-style="small_rectangle" data-legend="hover-right" style="margin-bottom: 3px;"></span>
-          </div>
-
-          <!-- Hidden bibtex block -->
-          <div class="bibtex hidden">
-            <figure class="highlight"><pre><code class="language-bibtex" data-lang="bibtex"><span class="nc">@inproceedings</span><span class="p">{</span><span class="nl">sun2019icdar</span><span class="p">,</span>
-  <span class="na">title</span> <span class="p">=</span> <span class="s">{Icdar 2019 competition on large-scale street view text with partial labeling-rrc-lsvt}</span><span class="p">,</span>
-  <span class="na">author</span> <span class="p">=</span> <span class="s">{Sun, Yipeng and Ni, Zihan and Chng, Chee-Kheng and Liu, Yuliang and Luo, Canjie and Ng, Chun Chet and Han, Junyu and Ding, Errui and Liu, Jingtuo and Karatzas, Dimosthenis and others}</span><span class="p">,</span>
-  <span class="na">booktitle</span> <span class="p">=</span> <span class="s">{2019 International Conference on Document Analysis and Recognition (ICDAR)}</span><span class="p">,</span>
-  <span class="na">pages</span> <span class="p">=</span> <span class="s">{1557--1562}</span><span class="p">,</span>
-  <span class="na">year</span> <span class="p">=</span> <span class="s">{2019}</span><span class="p">,</span>
-  <span class="na">organization</span> <span class="p">=</span> <span class="s">{IEEE}</span><span class="p">,</span>
-  <span class="na">dimensions</span> <span class="p">=</span> <span class="s">{true}</span>
-<span class="p">}</span></code></pre></figure>
-          </div>
-        </div>
-      </div>
-</li>
-</ol>
-
-  <h2 class="year">2017</h2>
-  <ol class="bibliography"><li>
-<!-- _layouts/bib.html -->
-      <div class="row">
-        <div class="col-sm-2 preview">
-<figure>
-
-  <picture>
+  <div class="paper-search" hidden="">
+    <label for="search-papers">Search publications</label>
+    <input type="search" id="search-papers" placeholder="Title, author, venue, or year" autocomplete="off">
+    <p role="status" class="search-status"></p>
+  </div>
+  <div class="paper-archive">
     
-    <source class="responsive-img-srcset" media="(max-width: 480px)" srcset="/assets/img/publication_preview/ICDAR17.gif-480.webp"></source>
-    <source class="responsive-img-srcset" media="(max-width: 800px)" srcset="/assets/img/publication_preview/ICDAR17.gif-800.webp"></source>
-    <source class="responsive-img-srcset" media="(max-width: 1400px)" srcset="/assets/img/publication_preview/ICDAR17.gif-1400.webp"></source>
+    <section class="paper-year" aria-labelledby="papers-2026">
+      <h2 id="papers-2026">2026</h2>
+      <div><ol class="bibliography">
+<li>
+<article class="paper-entry">
+  <h3>LunarGloc: Direct Lunar Global Localization with Renderer in the Loop</h3>
+  <p class="paper-authors">Chee-Kheng Chng, Sarah Dickinson, Tatsuharu Ono, Marcus Märtens, Yasuko Kasai, Yukihiro Takahashi, Tat-Jun Chin</p>
+  
+  <p class="paper-venue">arXiv preprint</p>
+  <div class="paper-links">
     
-
-    <!-- Fallback to the original file -->
-    <img src="/assets/img/publication_preview/ICDAR17.gif" class="preview z-depth-1 rounded" width="auto" height="auto" alt="ICDAR17.gif" onerror="this.onerror=null; $('.responsive-img-srcset').remove();">
-
-  </picture>
-
-</figure>
+    <a class="text-link" href="https://arxiv.org/abs/2611.36614" rel="external nofollow noopener" target="_blank">Read paper</a>
+    <a class="text-link" href="/projects/lunargloc/">Project</a>
+    
+    
+    
+      <details class="bibtex-entry">
+        <summary>BibTeX</summary>
+        <pre><code>@misc{chng2026lunargloc,
+  title = {LunarGloc: Direct Lunar Global Localization with Renderer in the Loop},
+  author = {Chng, Chee-Kheng and Dickinson, Sarah and Ono, Tatsuharu and Märtens, Marcus and Kasai, Yasuko and Takahashi, Yukihiro and Chin, Tat-Jun},
+  year = {2026},
+  eprint = {2611.36614},
+  archiveprefix = {arXiv},
+  primaryclass = {cs.CV},
+  note = {arXiv preprint},
+  project = {/projects/lunargloc/},
+}
+</code></pre>
+      </details>
+    
+  </div>
+</article>
+</li>
+<li>
+<article class="paper-entry">
+  <h3>Crater-Guided Multi-Task Learning for Direct Lunar Surface Localisation</h3>
+  <p class="paper-authors">Sarah Dickinson, Chee-Kheng Chng, Marcus Märtens, Tatsuharu Ono, Richard Larsson, Yasuko Kasai, Yukihiro Takahashi, Tat-Jun Chin</p>
+  
+  <p class="paper-venue">Submitted to Acta Astronautica. Dickinson and Chng contributed equally</p>
+  <div class="paper-links">
+    
+    
+    <a class="text-link" href="/projects/crater-mtl/">Project</a>
+    
+    
+    
+      <details class="bibtex-entry">
+        <summary>BibTeX</summary>
+        <pre><code>@unpublished{dickinson2026cratermtl,
+  title = {Crater-Guided Multi-Task Learning for Direct Lunar Surface Localisation},
+  author = {Dickinson, Sarah and Chng, Chee-Kheng and Märtens, Marcus and Ono, Tatsuharu and Larsson, Richard and Kasai, Yasuko and Takahashi, Yukihiro and Chin, Tat-Jun},
+  year = {2026},
+  note = {Submitted to Acta Astronautica. Dickinson and Chng contributed equally},
+  project = {/projects/crater-mtl/},
+}
+</code></pre>
+      </details>
+    
+  </div>
+</article>
+</li>
+<li>
+<article class="paper-entry">
+  <h3>Joint Radon–Image Reasoning for Faint Streak Detection in Optical Space Surveillance</h3>
+  <p class="paper-authors">Chee-Kheng Chng, Timothy Payne, Tat-Jun Chin</p>
+  
+  <p class="paper-venue">Advanced Maui Optical and Space Surveillance Technologies Conference (AMOS)</p>
+  <div class="paper-links">
+    
+    <a class="text-link" href="https://doi.org/10.64861/JCFM1316" rel="external nofollow noopener" target="_blank">Read paper</a>
+    <a class="text-link" href="/projects/radon-image/">Project</a>
+    
+    
+    
+      <details class="bibtex-entry">
+        <summary>BibTeX</summary>
+        <pre><code>@inproceedings{chng2026radon,
+  title = {Joint Radon–Image Reasoning for Faint Streak Detection in Optical Space Surveillance},
+  author = {Chng, Chee-Kheng and Payne, Timothy and Chin, Tat-Jun},
+  booktitle = {Advanced Maui Optical and Space Surveillance Technologies Conference (AMOS)},
+  year = {2026},
+  doi = {10.64861/JCFM1316},
+  project = {/projects/radon-image/},
+}
+</code></pre>
+      </details>
+    
+  </div>
+</article>
+</li>
+<li>
+<article class="paper-entry">
+  <h3>AI-enabled crater-based navigation for lunar mapping</h3>
+  <p class="paper-authors">Sofia McLeod, Chee-Kheng Chng, Matthew Rodda, Tat-Jun Chin</p>
+  
+  <p class="paper-venue">Astrodynamics · McLeod and Chng contributed equally</p>
+  <div class="paper-links">
+    
+    <a class="text-link" href="https://doi.org/10.1007/s42064-025-0294-0" rel="external nofollow noopener" target="_blank">Read paper</a>
+    <a class="text-link" href="/projects/stella/">Project</a>
+    
+    <a class="text-link" href="https://zenodo.org/records/19899841" rel="external nofollow noopener" target="_blank">Resources</a>
+    
+      <details class="bibtex-entry">
+        <summary>BibTeX</summary>
+        <pre><code>@article{mcleod2026stella,
+  title = {AI-enabled crater-based navigation for lunar mapping},
+  author = {McLeod, Sofia and Chng, Chee-Kheng and Rodda, Matthew and Chin, Tat-Jun},
+  journal = {Astrodynamics},
+  year = {2026},
+  volume = {10},
+  number = {3},
+  pages = {483--505},
+  note = {McLeod and Chng contributed equally},
+  doi = {10.1007/s42064-025-0294-0},
+  project = {/projects/stella/},
+}
+</code></pre>
+      </details>
+    
+  </div>
+</article>
+</li>
+<li>
+<article class="paper-entry">
+  <h3>Evaluating geometric primitives for crater-based pose estimation</h3>
+  <p class="paper-authors">Sofia McLeod, Chee-Kheng Chng, Tat-Jun Chin</p>
+  
+  <p class="paper-venue">Acta Astronautica</p>
+  <div class="paper-links">
+    
+    <a class="text-link" href="https://doi.org/10.1016/j.actaastro.2025.04.014" rel="external nofollow noopener" target="_blank">Read paper</a>
+    
+    
+    
+    
+      <details class="bibtex-entry">
+        <summary>BibTeX</summary>
+        <pre><code>@article{mcleod2026geometric,
+  title = {Evaluating geometric primitives for crater-based pose estimation},
+  author = {McLeod, Sofia and Chng, Chee-Kheng and Chin, Tat-Jun},
+  journal = {Acta Astronautica},
+  year = {2026},
+  volume = {238},
+  pages = {1311--1325},
+  doi = {10.1016/j.actaastro.2025.04.014},
+}
+</code></pre>
+      </details>
+    
+  </div>
+</article>
+</li>
+</ol></div>
+    </section>
+    
+    <section class="paper-year" aria-labelledby="papers-2025">
+      <h2 id="papers-2025">2025</h2>
+      <div><ol class="bibliography"><li>
+<article class="paper-entry">
+  <h3>Direct Initial Orbit Determination</h3>
+  <p class="paper-authors">Chee-Kheng Chng, Trent Jansen-Sturgeon, Timothy Payne, Tat-Jun Chin</p>
+  
+  <p class="paper-venue">IEEE Transactions on Aerospace and Electronic Systems</p>
+  <div class="paper-links">
+    
+    <a class="text-link" href="https://doi.org/10.1109/TAES.2025.3575407" rel="external nofollow noopener" target="_blank">Read paper</a>
+    <a class="text-link" href="/projects/diod/">Project</a>
+    
+    
+    
+      <details class="bibtex-entry">
+        <summary>BibTeX</summary>
+        <pre><code>@article{chng2025iod,
+  title = {Direct Initial Orbit Determination},
+  author = {Chng, Chee-Kheng and Jansen-Sturgeon, Trent and Payne, Timothy and Chin, Tat-Jun},
+  journal = {IEEE Transactions on Aerospace and Electronic Systems},
+  year = {2025},
+  volume = {61},
+  number = {5},
+  doi = {10.1109/TAES.2025.3575407},
+  project = {/projects/diod/},
+}
+</code></pre>
+      </details>
+    
+  </div>
+</article>
+</li></ol></div>
+    </section>
+    
+    <section class="paper-year" aria-labelledby="papers-2024">
+      <h2 id="papers-2024">2024</h2>
+      <div><ol class="bibliography">
+<li>
+<article class="paper-entry">
+  <h3>Crater identification by perspective cone alignment</h3>
+  <p class="paper-authors">Chee-Kheng Chng, Sofia McLeod, Matthew Rodda, Tat-Jun Chin</p>
+  
+  <p class="paper-venue">Acta Astronautica</p>
+  <div class="paper-links">
+    
+    <a class="text-link" href="https://doi.org/10.1016/j.actaastro.2024.07.053" rel="external nofollow noopener" target="_blank">Read paper</a>
+    
+    
+    
+    
+      <details class="bibtex-entry">
+        <summary>BibTeX</summary>
+        <pre><code>@article{chng2024crater,
+  title = {Crater identification by perspective cone alignment},
+  author = {Chng, Chee-Kheng and McLeod, Sofia and Rodda, Matthew and Chin, Tat-Jun},
+  journal = {Acta Astronautica},
+  year = {2024},
+  volume = {224},
+  pages = {1--16},
+  doi = {10.1016/j.actaastro.2024.07.053},
+}
+</code></pre>
+      </details>
+    
+  </div>
+</article>
+</li>
+<li>
+<article class="paper-entry">
+  <h3>Robust Perspective-n-Crater for Crater-based Camera Pose Estimation</h3>
+  <p class="paper-authors">Sofia McLeod, Chee-Kheng Chng, Tatsuharu Ono, Yuta Shimizu, Ryodo Hemmi, Lachlan Holden, Matthew Rodda, Feras Dayoub, Hirdy Miyamoto, Yukihiro Takahashi, et al.</p>
+  
+  <p class="paper-venue">Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops</p>
+  <div class="paper-links">
+    
+    <a class="text-link" href="https://openaccess.thecvf.com/content/CVPR2024W/AI4Space/html/Mcleod_Robust_Perspective-n-Crater_for_Crater-based_Camera_Pose_Estimation_CVPRW_2024_paper.html" rel="external nofollow noopener" target="_blank">Read paper</a>
+    
+    
+    
+    
+      <details class="bibtex-entry">
+        <summary>BibTeX</summary>
+        <pre><code>@inproceedings{mcleod2024robust,
+  title = {Robust Perspective-n-Crater for Crater-based Camera Pose Estimation},
+  author = {McLeod, Sofia and Chng, Chee-Kheng and Ono, Tatsuharu and Shimizu, Yuta and Hemmi, Ryodo and Holden, Lachlan and Rodda, Matthew and Dayoub, Feras and Miyamoto, Hirdy and Takahashi, Yukihiro and others},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops},
+  pages = {6760--6769},
+  year = {2024},
+  dimensions = {true},
+}
+</code></pre>
+      </details>
+    
+  </div>
+</article>
+</li>
+</ol></div>
+    </section>
+    
+    <section class="paper-year" aria-labelledby="papers-2023">
+      <h2 id="papers-2023">2023</h2>
+      <div><ol class="bibliography"><li>
+<article class="paper-entry">
+  <h3>ROSIA: Rotation-Search-Based Star Identification Algorithm</h3>
+  <p class="paper-authors">Chee-Kheng Chng, Alvaro Parra Bustos, Benjamin McCarthy, Tat-Jun Chin</p>
+  
+  <p class="paper-venue">IEEE Transactions on Aerospace and Electronic Systems</p>
+  <div class="paper-links">
+    
+    <a class="text-link" href="https://arxiv.org/abs/2210.00429" rel="external nofollow noopener" target="_blank">Read paper</a>
+    
+    <a class="text-link" href="https://github.com/ckchng/ROSIA" rel="external nofollow noopener" target="_blank">Code</a>
+    
+    
+      <details class="bibtex-entry">
+        <summary>BibTeX</summary>
+        <pre><code>@article{chng2023rosia,
+  title = {ROSIA: Rotation-Search-Based Star Identification Algorithm},
+  author = {Chng, Chee-Kheng and Bustos, Alvaro Parra and McCarthy, Benjamin and Chin, Tat-Jun},
+  journal = {IEEE Transactions on Aerospace and Electronic Systems},
+  year = {2023},
+  publisher = {IEEE},
+  dimensions = {true},
+}
+</code></pre>
+      </details>
+    
+  </div>
+</article>
+</li></ol></div>
+    </section>
+    
+    <section class="paper-year" aria-labelledby="papers-2022">
+      <h2 id="papers-2022">2022</h2>
+      <div><ol class="bibliography"><li>
+<article class="paper-entry">
+  <h3>Globally optimal shape and spin pole determination with light-curve inversion</h3>
+  <p class="paper-authors">Chee-Kheng Chng, Michele Sasdelli, Tat-Jun Chin</p>
+  
+  <p class="paper-venue">Monthly Notices of the Royal Astronomical Society</p>
+  <div class="paper-links">
+    
+    <a class="text-link" href="https://doi.org/10.1093/mnras/stac198" rel="external nofollow noopener" target="_blank">Read paper</a>
+    
+    
+    
+    
+      <details class="bibtex-entry">
+        <summary>BibTeX</summary>
+        <pre><code>@article{chng2022globally,
+  title = {Globally optimal shape and spin pole determination with light-curve inversion},
+  author = {Chng, Chee-Kheng and Sasdelli, Michele and Chin, Tat-Jun},
+  journal = {Monthly Notices of the Royal Astronomical Society},
+  volume = {513},
+  number = {1},
+  pages = {311--332},
+  year = {2022},
+  publisher = {Oxford University Press},
+  dimensions = {true},
+}
+</code></pre>
+      </details>
+    
+  </div>
+</article>
+</li></ol></div>
+    </section>
+    
+    <section class="paper-year" aria-labelledby="papers-2020">
+      <h2 id="papers-2020">2020</h2>
+      <div><ol class="bibliography">
+<li>
+<article class="paper-entry">
+  <h3>Monocular rotational odometry with incremental rotation averaging and loop closure</h3>
+  <p class="paper-authors">Chee-Kheng Chng, Alvaro Parra, Tat-Jun Chin, Yasir Latif</p>
+  
+  <p class="paper-venue">2020 Digital Image Computing: Techniques and Applications (DICTA)</p>
+  <div class="paper-links">
+    
+    <a class="text-link" href="https://arxiv.org/pdf/2010.01872.pdf" rel="external nofollow noopener" target="_blank">Read paper</a>
+    
+    <a class="text-link" href="https://github.com/ckchng/MRO" rel="external nofollow noopener" target="_blank">Code</a>
+    
+    
+      <details class="bibtex-entry">
+        <summary>BibTeX</summary>
+        <pre><code>@inproceedings{chng2020monocular,
+  title = {Monocular rotational odometry with incremental rotation averaging and loop closure},
+  author = {Chng, Chee-Kheng and Parra, Alvaro and Chin, Tat-Jun and Latif, Yasir},
+  booktitle = {2020 Digital Image Computing: Techniques and Applications (DICTA)},
+  pages = {1--8},
+  year = {2020},
+  organization = {IEEE},
+  dimensions = {true},
+}
+</code></pre>
+      </details>
+    
+  </div>
+</article>
+</li>
+<li>
+<article class="paper-entry">
+  <h3>Total-text: toward orientation robustness in scene text detection</h3>
+  <p class="paper-authors">Chee-Kheng Chng, Chee Seng Chan, Cheng-Lin Liu</p>
+  
+  <p class="paper-venue">International Journal on Document Analysis and Recognition (IJDAR)</p>
+  <div class="paper-links">
+    
+    <a class="text-link" href="https://doi.org/10.1007/s10032-019-00334-z" rel="external nofollow noopener" target="_blank">Read paper</a>
+    
+    
+    <a class="text-link" href="https://github.com/cs-chan/Total-Text-Dataset" rel="external nofollow noopener" target="_blank">Resources</a>
+    
+      <details class="bibtex-entry">
+        <summary>BibTeX</summary>
+        <pre><code>@article{chng2020total,
+  title = {Total-text: toward orientation robustness in scene text detection},
+  author = {Chng, Chee-Kheng and Chan, Chee Seng and Liu, Cheng-Lin},
+  journal = {International Journal on Document Analysis and Recognition (IJDAR)},
+  volume = {23},
+  number = {1},
+  pages = {31--52},
+  year = {2020},
+  publisher = {Springer},
+  dimensions = {true},
+}
+</code></pre>
+      </details>
+    
+  </div>
+</article>
+</li>
+</ol></div>
+    </section>
+    
+    <section class="paper-year" aria-labelledby="papers-2019">
+      <h2 id="papers-2019">2019</h2>
+      <div><ol class="bibliography">
+<li>
+<article class="paper-entry">
+  <h3>Icdar2019 robust reading challenge on arbitrary-shaped text-rrc-art</h3>
+  <p class="paper-authors">Chee-Kheng Chng, Yuliang Liu, Yipeng Sun, Chun Chet Ng, Canjie Luo, Zihan Ni, ChuanMing Fang, Shuaitao Zhang, Junyu Han, Errui Ding, et al.</p>
+  
+  <p class="paper-venue">2019 International Conference on Document Analysis and Recognition (ICDAR)</p>
+  <div class="paper-links">
+    
+    <a class="text-link" href="https://arxiv.org/pdf/1909.07145.pdf" rel="external nofollow noopener" target="_blank">Read paper</a>
+    
+    
+    <a class="text-link" href="https://rrc.cvc.uab.es/?ch=14" rel="external nofollow noopener" target="_blank">Resources</a>
+    
+      <details class="bibtex-entry">
+        <summary>BibTeX</summary>
+        <pre><code>@inproceedings{chng2019icdar2019,
+  title = {Icdar2019 robust reading challenge on arbitrary-shaped text-rrc-art},
+  author = {Chng, Chee-Kheng and Liu, Yuliang and Sun, Yipeng and Ng, Chun Chet and Luo, Canjie and Ni, Zihan and Fang, ChuanMing and Zhang, Shuaitao and Han, Junyu and Ding, Errui and others},
+  booktitle = {2019 International Conference on Document Analysis and Recognition (ICDAR)},
+  pages = {1571--1576},
+  year = {2019},
+  organization = {IEEE},
+  dimensions = {true}
+}
+</code></pre>
+      </details>
+    
+  </div>
+</article>
+</li>
+<li>
+<article class="paper-entry">
+  <h3>Icdar 2019 competition on large-scale street view text with partial labeling-rrc-lsvt</h3>
+  <p class="paper-authors">Yipeng Sun, Zihan Ni, Chee-Kheng Chng, Yuliang Liu, Canjie Luo, Chun Chet Ng, Junyu Han, Errui Ding, Jingtuo Liu, Dimosthenis Karatzas, et al.</p>
+  
+  <p class="paper-venue">2019 International Conference on Document Analysis and Recognition (ICDAR)</p>
+  <div class="paper-links">
+    
+    <a class="text-link" href="https://arxiv.org/pdf/1909.07741.pdf" rel="external nofollow noopener" target="_blank">Read paper</a>
+    
+    
+    <a class="text-link" href="https://rrc.cvc.uab.es/?ch=16" rel="external nofollow noopener" target="_blank">Resources</a>
+    
+      <details class="bibtex-entry">
+        <summary>BibTeX</summary>
+        <pre><code>@inproceedings{sun2019icdar,
+  title = {Icdar 2019 competition on large-scale street view text with partial labeling-rrc-lsvt},
+  author = {Sun, Yipeng and Ni, Zihan and Chng, Chee-Kheng and Liu, Yuliang and Luo, Canjie and Ng, Chun Chet and Han, Junyu and Ding, Errui and Liu, Jingtuo and Karatzas, Dimosthenis and others},
+  booktitle = {2019 International Conference on Document Analysis and Recognition (ICDAR)},
+  pages = {1557--1562},
+  year = {2019},
+  organization = {IEEE},
+  dimensions = {true}
+}
+</code></pre>
+      </details>
+    
+  </div>
+</article>
+</li>
+</ol></div>
+    </section>
+    
+    <section class="paper-year" aria-labelledby="papers-2017">
+      <h2 id="papers-2017">2017</h2>
+      <div><ol class="bibliography"><li>
+<article class="paper-entry">
+  <h3>Total-text: A comprehensive dataset for scene text detection and recognition</h3>
+  <p class="paper-authors">Chee-Kheng Chng, Chee Seng Chan</p>
+  
+  <p class="paper-venue">2017 14th IAPR international conference on document analysis and recognition (ICDAR)</p>
+  <div class="paper-links">
+    
+    <a class="text-link" href="https://arxiv.org/pdf/1710.10400.pdf" rel="external nofollow noopener" target="_blank">Read paper</a>
+    
+    
+    <a class="text-link" href="https://github.com/cs-chan/Total-Text-Dataset" rel="external nofollow noopener" target="_blank">Resources</a>
+    
+      <details class="bibtex-entry">
+        <summary>BibTeX</summary>
+        <pre><code>@inproceedings{chng2017total,
+  title = {Total-text: A comprehensive dataset for scene text detection and recognition},
+  author = {Chng, Chee-Kheng and Chan, Chee Seng},
+  booktitle = {2017 14th IAPR international conference on document analysis and recognition (ICDAR)},
+  volume = {1},
+  pages = {935--942},
+  year = {2017},
+  organization = {IEEE},
+  dimensions = {true}
+}
+</code></pre>
+      </details>
+    
+  </div>
+</article>
+</li></ol></div>
+    </section>
+    
+  </div>
 </div>
-
-        <!-- Entry bib key -->
-        <div id="chng2017total" class="col-sm-8">
-        <!-- Title -->
-        <div class="title">Total-text: A comprehensive dataset for scene text detection and recognition</div>
-        <!-- Author -->
-        <div class="author">
-        
-
-        <em>Chee-Kheng Chng</em>, and Chee Seng Chan</div>
-
-        <!-- Journal/Book title and date -->
-        
-        
-        <div class="periodical">
-          <em>In 2017 14th IAPR international conference on document analysis and recognition (ICDAR)</em>, 2017
-        </div>
-        <div class="periodical">
-          
-        </div>
-
-          <!-- Links/Buttons -->
-          <div class="links">
-            <a class="bibtex btn btn-sm z-depth-0" role="button">Bib</a>
-            <a href="https://arxiv.org/pdf/1710.10400.pdf" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">HTML</a>
-            <a href="https://github.com/cs-chan/Total-Text-Dataset" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">Website</a>
-          </div>
-          
-          <div class="badges">
-            <span class="altmetric-embed" data-hide-no-mentions="true" data-hide-less-than="15" data-badge-type="2" data-badge-popover="right"></span>
-              <span class="__dimensions_badge_embed__" data-pmid="" data-hide-zero-citations="true" data-style="small_rectangle" data-legend="hover-right" style="margin-bottom: 3px;"></span>
-          </div>
-
-          <!-- Hidden bibtex block -->
-          <div class="bibtex hidden">
-            <figure class="highlight"><pre><code class="language-bibtex" data-lang="bibtex"><span class="nc">@inproceedings</span><span class="p">{</span><span class="nl">chng2017total</span><span class="p">,</span>
-  <span class="na">title</span> <span class="p">=</span> <span class="s">{Total-text: A comprehensive dataset for scene text detection and recognition}</span><span class="p">,</span>
-  <span class="na">author</span> <span class="p">=</span> <span class="s">{Chng, Chee-Kheng and Chan, Chee Seng}</span><span class="p">,</span>
-  <span class="na">booktitle</span> <span class="p">=</span> <span class="s">{2017 14th IAPR international conference on document analysis and recognition (ICDAR)}</span><span class="p">,</span>
-  <span class="na">volume</span> <span class="p">=</span> <span class="s">{1}</span><span class="p">,</span>
-  <span class="na">pages</span> <span class="p">=</span> <span class="s">{935--942}</span><span class="p">,</span>
-  <span class="na">year</span> <span class="p">=</span> <span class="s">{2017}</span><span class="p">,</span>
-  <span class="na">organization</span> <span class="p">=</span> <span class="s">{IEEE}</span><span class="p">,</span>
-  <span class="na">dimensions</span> <span class="p">=</span> <span class="s">{true}</span>
-<span class="p">}</span></code></pre></figure>
-          </div>
-        </div>
-      </div>
-</li></ol>
-
-
-</div>
-
-          </article>
-
-        </div>
-
-      
+</main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>Chee-Kheng (CK) Chng</span>
+      <nav aria-label="Contact and profiles">
+        <a href="mailto:chngcheekheng@gmail.com">Email</a>
+        <a href="https://scholar.google.com/citations?user=ca90ZhoAAAAJ" rel="external nofollow noopener" target="_blank">Google Scholar</a>
+        <a href="https://github.com/ckchng" rel="external nofollow noopener" target="_blank">GitHub</a>
+        <a href="https://www.linkedin.com/in/ckchng/" rel="external nofollow noopener" target="_blank">LinkedIn</a>
+      </nav>
     </div>
 
-    <!-- Footer -->    
-    <footer class="fixed-bottom">
-      <div class="container mt-0">
-        © Copyright 2024 Chee-Kheng (CK)  Chng. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. Photos from <a href="https://unsplash.com" target="_blank" rel="external nofollow noopener">Unsplash</a>.
-
-      </div>
-    </footer>
-
-    <!-- JavaScripts -->
-    <!-- jQuery -->
-  <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
-
-    <!-- Bootsrap & MDB scripts -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/js/bootstrap.bundle.min.js" integrity="sha256-fgLAgv7fyCGopR/gBNq2iW3ZKIdqIcyshnUULC4vex8=" crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mdbootstrap@4.20.0/js/mdb.min.js" integrity="sha256-NdbiivsvWt7VYCt6hYNT3h/th9vSTL4EDWeGs5SN3DA=" crossorigin="anonymous"></script>
-
-    <!-- Masonry & imagesLoaded -->
-  <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@4/imagesloaded.pkgd.min.js"></script>
-  <script defer src="/assets/js/masonry.js" type="text/javascript"></script>
-    
-  <!-- Medium Zoom JS -->
-  <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.0.8/dist/medium-zoom.min.js" integrity="sha256-7PhEpEWEW0XXQ0k6kQrPKwuoIomz8R8IYyuU1Qew4P8=" crossorigin="anonymous"></script>
-  <script defer src="/assets/js/zoom.js"></script>
-
-  <!-- Bootstrap Table -->
-  <script defer src="https://unpkg.com/bootstrap-table@1.21.4/dist/bootstrap-table.min.js"></script>
-
-  <!-- Load Common JS -->
-  <script src="/assets/js/no_defer.js"></script>
-  <script defer src="/assets/js/common.js"></script>
-  <script defer src="/assets/js/copy_code.js" type="text/javascript"></script>
-
-    
-  <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script>
-  <script async src="https://badge.dimensions.ai/badge.js"></script>
-
-    <!-- MathJax -->
-  <script type="text/javascript">
-    window.MathJax = {
-      tex: {
-        tags: 'ams'
-      }
-    };
-  </script>
-  <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.0/es5/tex-mml-chtml.js"></script>
-  <script defer src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
-
-    
-    
-
-<!-- Scrolling Progress Bar -->
-<script type="text/javascript">
-  /*
-   * This JavaScript code has been adapted from the article 
-   * https://css-tricks.com/reading-position-indicator/ authored by Pankaj Parashar, 
-   * published on the website https://css-tricks.com on the 7th of May, 2014.
-   * Couple of changes were made to the original code to make it compatible 
-   * with the `al-foio` theme.
-   */
-  const progressBar = $("#progress");
-  /*
-   * We set up the bar after all elements are done loading.
-   * In some cases, if the images in the page are larger than the intended
-   * size they'll have on the page, they'll be resized via CSS to accomodate
-   * the desired size. This mistake, however, breaks the computations as the
-   * scroll size is computed as soon as the elements finish loading.
-   * To account for this, a minimal delay was introduced before computing the
-   * values.
-   */
-  window.onload = function () {
-    setTimeout(progressBarSetup, 50);
-  };
-  /*
-   * We set up the bar according to the browser.
-   * If the browser supports the progress element we use that.
-   * Otherwise, we resize the bar thru CSS styling
-   */
-  function progressBarSetup() {
-    if ("max" in document.createElement("progress")) {
-      initializeProgressElement();
-      $(document).on("scroll", function() {
-        progressBar.attr({ value: getCurrentScrollPosition() });
-      });
-      $(window).on("resize", initializeProgressElement);
-    } else {
-      resizeProgressBar();
-      $(document).on("scroll", resizeProgressBar);
-      $(window).on("resize", resizeProgressBar);
-    }
-  }
-  /*
-   * The vertical scroll position is the same as the number of pixels that
-   * are hidden from view above the scrollable area. Thus, a value > 0 is
-   * how much the user has scrolled from the top
-   */
-  function getCurrentScrollPosition() {
-    return $(window).scrollTop();
-  }
-
-  function initializeProgressElement() {
-    let navbarHeight = $("#navbar").outerHeight(true);
-    $("body").css({ "padding-top": navbarHeight });
-    $("progress-container").css({ "padding-top": navbarHeight });
-    progressBar.css({ top: navbarHeight });
-    progressBar.attr({
-      max: getDistanceToScroll(),
-      value: getCurrentScrollPosition(),
-    });
-  }
-  /*
-   * The offset between the html document height and the browser viewport
-   * height will be greater than zero if vertical scroll is possible.
-   * This is the distance the user can scroll
-   */
-  function getDistanceToScroll() {
-    return $(document).height() - $(window).height();
-  }
-
-  function resizeProgressBar() {
-    progressBar.css({ width: getWidthPercentage() + "%" });
-  }
-  // The scroll ratio equals the percentage to resize the bar
-  function getWidthPercentage() {
-    return (getCurrentScrollPosition() / getDistanceToScroll()) * 100;
-  }
-</script>
-
-  </body>
+  </footer>
+</body>
 </html>
