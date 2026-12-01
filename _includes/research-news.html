@@ -1,0 +1,19 @@
+{% assign updates = site.news | sort: 'date' | reverse %}
+{% assign count = include.limit | default: updates.size %}
+<ul class="news-list">
+  {% for item in updates limit: count %}
+    {% assign date_format = item.date_format | default: '%b %Y' %}
+    <li{% if item.news_anchor %} id="{{ item.news_anchor }}" class="expanded-news"{% endif %}>
+      <time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: date_format }}</time>
+      <div{% if item.news_anchor %} class="news-story"{% endif %}>
+        {% if item.headline %}<h3>{{ item.headline | escape }}</h3>{% endif %}
+        {{ item.content }}
+        {% if item.link %}
+          {% assign href = item.link %}
+          {% unless href contains '://' %}{% assign href = href | relative_url %}{% endunless %}
+          <a class="text-link news-link" href="{{ href }}">{{ item.link_label | escape }}</a>
+        {% endif %}
+      </div>
+    </li>
+  {% endfor %}
+</ul>

@@ -1,0 +1,21 @@
+---
+---
+<article class="paper-entry">
+  <h3>{{ entry.title | escape }}</h3>
+  <p class="paper-authors">{%- for author in entry.author_array -%}{% unless forloop.first %}, {% endunless %}{% if author.last == 'others' %}et al.{% else %}{{ author.first | append: ' ' | append: author.last | strip | escape }}{% endif %}{%- endfor -%}</p>
+  {% assign venue = entry.journal | default: entry.booktitle %}
+  <p class="paper-venue">{{ venue | escape }}{% if entry.note %}{% if venue %} · {% endif %}{{ entry.note | escape }}{% endif %}</p>
+  <div class="paper-links">
+    {% assign paper_url = entry.html | default: entry.pdf %}
+    {% if paper_url %}<a class="text-link" href="{{ paper_url }}">Read paper</a>{% endif %}
+    {% if entry.project %}<a class="text-link" href="{{ entry.project | relative_url }}">Project</a>{% endif %}
+    {% if entry.code %}<a class="text-link" href="{{ entry.code }}">Code</a>{% endif %}
+    {% if entry.website %}<a class="text-link" href="{{ entry.website }}">Resources</a>{% endif %}
+    {% if entry.bibtex_show %}
+      <details class="bibtex-entry">
+        <summary>BibTeX</summary>
+        <pre><code>{{ entry.bibtex | hideCustomBibtex | escape }}</code></pre>
+      </details>
+    {% endif %}
+  </div>
+</article>

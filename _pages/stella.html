@@ -1,0 +1,23 @@
+---
+layout: research
+title: STELLA
+description: A one-minute replay of crater-based lunar spacecraft navigation from orbiter images.
+permalink: /projects/stella/
+theme: project-detail
+social_image: /assets/research/stella-poster.webp
+---
+<div class="wrap section project-detail-content">
+  <a class="text-link research-return" href="{{ '/' | relative_url }}#research">Back to research</a>
+  <article class="video-paper stella-paper" id="stella" aria-labelledby="stella-name">
+    <div class="video-copy">
+      <p class="eyebrow">Astrodynamics · 2026</p>
+      <h1 id="stella-name">STELLA</h1>
+      <p>STELLA matches craters in each orbiter image against a lunar catalog to estimate the spacecraft’s pose. The lower-right panel shows the image alongside its position estimate and error, or “No pose returned.” Each result stays visible until the next image arrives.</p>
+      <a class="text-link" href="https://doi.org/10.1007/s42064-025-0294-0">Read paper</a>
+      <a class="text-link stella-press-link" href="{{ '/news/' | relative_url }}#stella-coverage">Media coverage</a>
+    </div>
+    <video controls playsinline preload="none" poster="{{ '/assets/research/stella-poster.webp' | relative_url }}?v=60s-3fps" aria-label="One-minute STELLA lunar navigation demo showing incoming orbiter images, position estimates, errors, and images with no pose">
+      <source src="{{ '/assets/research/stella-demo.mp4' | relative_url }}?v=60s-3fps" type="video/mp4">
+    </video>
+  </article>
+</div>

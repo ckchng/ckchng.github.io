@@ -1,0 +1,25 @@
+{% assign latest = site.news | sort: 'date' | reverse %}
+<ul class="home-news-list">
+  {% for item in latest %}
+    {% if forloop.index > 4 and item.feature_on_homepage != true %}{% continue %}{% endif %}
+    {% assign date_format = item.date_format | default: '%b %Y' %}
+    <li{% if item.news_anchor %} id="{{ item.news_anchor }}" class="expanded-news"{% endif %}>
+      <time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: date_format }}</time>
+      {% if item.news_anchor %}
+        <div class="news-story">
+          <h3>{{ item.headline | escape }}</h3>
+          {{ item.content }}
+        </div>
+      {% elsif item.link %}
+        {% assign target = item.link %}
+        {% unless target contains '://' %}{% assign target = target | relative_url %}{% endunless %}
+        <a class="home-news-link" href="{{ target }}">
+          <span>{{ item.headline | default: item.title | escape }}</span>
+          {% if item.thumbnail %}<img src="{{ item.thumbnail | relative_url }}" width="92" height="56" loading="lazy" alt="">{% endif %}
+        </a>
+      {% else %}
+        <span>{{ item.headline | default: item.title | escape }}</span>
+      {% endif %}
+    </li>
+  {% endfor %}
+</ul>

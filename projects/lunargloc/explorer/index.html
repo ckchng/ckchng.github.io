@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f4">
+  <meta name="description" content="Explore the LunarGloc5k image collection, replay LunarGloc searches, and see how rendering guides lunar spacecraft localization.">
+  <meta property="og:title" content="LunarGloc · Direct Lunar Global Localization">
+  <meta property="og:description" content="Explore real orbital images on a rotating Moon and replay a spacecraft localization search.">
+  <title>LunarGloc · Direct Lunar Global Localization</title>
+  <link rel="icon" href="assets/moon.webp" type="image/webp">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="globe.css">
+  <link rel="stylesheet" href="search-demos.css">
+  <script defer src="assets/globe/catalog.js"></script>
+  <script defer src="globe.js"></script>
+  <script defer src="search-demos.js"></script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to the project</a>
+  <header class="site-header">
+    <div class="site-wrap nav-row">
+      <a class="brand" href="#main"><span class="brand-mark" aria-hidden="true"></span>LunarGloc</a>
+      <nav class="site-nav" aria-label="Page sections">
+        <a href="#dataset">Dataset</a>
+        <a href="#demo">Demo</a>
+        <a href="#pipeline">Pipeline</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <nav class="site-wrap paper-links" aria-label="Related project pages">
+      <a href="../../../index.html#research">Homepage research</a>
+      <a href="../index.html">LunarGloc overview</a>
+    </nav>
+    <div class="masthead site-wrap">
+      <div class="mast-title">
+        <h1>LunarGloc</h1>
+        <p class="paper-title">Direct Lunar Global Localization<br class="desktop-break"> with Renderer in the Loop</p>
+      </div>
+      <div class="mast-authorship">
+        <p class="authors"><span><a href="https://ckchng.github.io/">Chee-Kheng Chng</a><sup>1,*</sup></span><span>Sarah Dickinson<sup>1</sup></span><span>Ono Tatsuharu<sup>2</sup></span><span>Marcus Märtens<sup>3</sup></span><span>Yasuko Kasai<sup>3</sup></span><span>Yukihiro Takahashi<sup>2</sup></span><span>Tat-Jun Chin<sup>1</sup></span></p>
+        <p class="affiliations"><span><sup>1</sup> Australian Institute for Machine Learning, Adelaide University</span><span><sup>2</sup> Hokkaido University</span><span><sup>3</sup> Institute of Science Tokyo</span></p>
+        <div class="paper-links"><a class="paper-link" href="https://arxiv.org/abs/2611.36614">Read the paper</a><a href="#citation">BibTeX</a><a href="mailto:chngcheekheng@gmail.com">* Corresponding author</a></div>
+      </div>
+    </div>
+    <section class="feature atlas" id="dataset" aria-labelledby="dataset-title">
+      <div class="site-wrap">
+        <div class="section-head">
+          <div><p class="section-label">Dataset</p><h2 id="dataset-title">LunarGloc5k</h2></div>
+          <p class="section-copy">Explore 5,000 images from the Lunar Reconnaissance Orbiter’s Wide Angle Camera. The globe shows sunlight at the reference time for each image’s phase. The shadowed terrain stays visible as you rotate.</p>
+        </div>
+        <div id="dataset-globe"></div>
+        <noscript><p>The interactive globe uses JavaScript. The <a href="assets/coverage.webp">dataset coverage figure</a> shows image locations across the Moon.</p></noscript>
+      </div>
+    </section>
+    <section class="feature demos" id="demo" aria-labelledby="demo-title">
+      <div class="site-wrap">
+        <div class="section-head">
+          <div><p class="section-label">Demo</p><h2 id="demo-title">LunarGloc in action</h2></div>
+          <p class="section-copy">Compare guided and unguided searches on the same orbital image, then follow the proposal density as LunarGloc searches a 180° × 180° region. All five examples are recordings from the supplementary material.</p>
+        </div>
+        <div id="search-demos"></div>
+        <noscript><p>The recorded search players use JavaScript. Enable it to step through the candidate views and proposal densities.</p></noscript>
+      </div>
+    </section>
+    <section class="feature pipeline" id="pipeline" aria-labelledby="pipeline-title">
+      <div class="site-wrap">
+        <div class="section-head">
+          <div><p class="section-label">Pipeline</p><h2 id="pipeline-title">From image to pose</h2></div>
+          <p class="section-copy">LunarGloc samples possible camera positions, renders the terrain from each one, and uses matches with the orbital photograph to choose where to look next.</p>
+        </div>
+        <figure class="pipeline-figure">
+          <img src="assets/method.webp" width="2322" height="1343" loading="lazy" alt="LunarGloc pipeline. A renderer synthesizes a view at a sampled camera position. DINOv2 and VLAD score global appearance, while a 2D similarity transform measures local patch agreement. Both update the proposal density, and the fitted transform guides the next camera position.">
+          <figcaption>The blue loop follows the camera update inferred from matching patches. <a class="figure-open" href="assets/method.webp">View full-size figure</a></figcaption>
+        </figure>
+        <dl class="pipeline-steps">
+          <div><dt>Render a candidate view</dt><dd>Sample a camera position from the current proposal density. Render the lunar elevation model under the query illumination.</dd></div>
+          <div><dt>Match and guide</dt><dd>Compare the full views using DINOv2 and VLAD. Fit a 2D transform to corresponding patches. Their agreement updates the density, and their displacement guides the next render.</dd></div>
+          <div><dt>Recover the pose</dt><dd>Match SIFT features in the query and the selected render. Project the rendered features onto the terrain and use their 3D positions to estimate camera position and orientation with PnP.</dd></div>
+        </dl>
+      </div>
+    </section>
+    <div class="citation-block site-wrap">
+      <details id="citation"><summary>Cite LunarGloc <span aria-hidden="true">BibTeX</span></summary><div class="cite-inner"><a class="cite-download" href="lunargloc.bib" download="lunargloc.bib">Download .bib</a><pre><code>@misc{chng2026lunargloc,
+  title = {LunarGloc: Direct Lunar Global Localization
+           with Renderer in the Loop},
+  author = {Chee-Kheng Chng and Sarah Dickinson and
+            Ono Tatsuharu and Marcus Märtens and Yasuko Kasai
+            and Yukihiro Takahashi and Tat-Jun Chin},
+  year = {2026},
+  eprint = {2611.36614},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CV}
+}</code></pre></div></details>
+    </div>
+  </main>
+  <footer class="site-wrap site-footer"><a class="brand" href="#main"><span class="brand-mark" aria-hidden="true"></span>LunarGloc</a><p>Moon texture from the <a href="https://svs.gsfc.nasa.gov/4720/">NASA Scientific Visualization Studio</a>. Orbital imagery from NASA / GSFC / Arizona State University.</p></footer>
+  <script>
+    document.querySelector('a[href="#citation"]').addEventListener('click', () => {
+      document.getElementById('citation').open = true;
+    });
+  </script>
+</body>
+</html>
