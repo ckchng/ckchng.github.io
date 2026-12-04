@@ -6,11 +6,19 @@
     <li{% if item.news_anchor %} id="{{ item.news_anchor }}" class="expanded-news"{% endif %}>
       <time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: date_format }}</time>
       <div{% if item.news_anchor %} class="news-story"{% endif %}>
-        {% if item.headline %}<h3>{{ item.headline | escape }}</h3>{% endif %}
-        {{ item.content }}
         {% if item.link %}
           {% assign href = item.link %}
           {% unless href contains '://' %}{% assign href = href | relative_url %}{% endunless %}
+        {% endif %}
+        {% if item.headline %}
+          {% if item.link_headline and item.link %}
+            <h3><a href="{{ href }}">{{ item.headline | escape }}</a></h3>
+          {% else %}
+            <h3>{{ item.headline | escape }}</h3>
+          {% endif %}
+        {% endif %}
+        {{ item.content }}
+        {% if item.link %}
           <a class="text-link news-link" href="{{ href }}">{{ item.link_label | escape }}</a>
         {% endif %}
       </div>
