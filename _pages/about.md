@@ -138,5 +138,5 @@ social_image: /assets/research/portrait.webp
       </a></li>
     </ul>
   </section>
-  <a id="lunargloc-feature" class="legacy-feature" href="{{ '/projects/lunargloc/' | relative_url }}#wide-search" hidden>LunarGloc wide search</a>
+  <a id="lunargloc-feature" class="legacy-feature" href="{{ '/projects/lunargloc/explorer/' | relative_url }}#demo" hidden>LunarGloc wide search</a>
 </section>

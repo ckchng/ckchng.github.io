@@ -21,7 +21,7 @@ nav_key: cv
       <p class="cv-date">2023–present</p>
       <div><h3>Postdoctoral Researcher</h3><p class="quiet"><a href="https://www.ai4space.group/">AI4Space Group</a>, Australian Institute for Machine Learning, Adelaide University<br>Advisor · <a href="https://www.ai4space.group/">Prof. Tat-Jun Chin, aka TJ</a></p>
         <ul>
-          <li>Lead perception research for the TSUKIMI lunar mission, covering crater-based localization, multi-task crater detection and coordinate regression, and renderer-in-the-loop localization with <a href="{{ '/projects/lunargloc/' | relative_url }}">LunarGloc</a>.</li>
+          <li>Lead perception research for the TSUKIMI lunar mission, covering crater-based localization, multi-task crater detection and coordinate regression, and renderer-in-the-loop localization with <a href="{{ '/projects/lunargloc/explorer/' | relative_url }}">LunarGloc</a>.</li>
           <li>Developed a dual-stream detector with Lockheed Martin collaborators for faint satellite streaks, published at <a href="https://doi.org/10.64861/JCFM1316">AMOS 2026</a>.</li>
           <li>Worked with Space Machines Company on visual pose estimation for spacecraft rendezvous and docking, and with Aldoria on faint satellite detection and orbit determination.</li>
         </ul>
