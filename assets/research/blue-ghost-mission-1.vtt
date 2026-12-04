@@ -1,0 +1,27 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.500
+An amber box marks the terrain crop in the Blue Ghost footage.
+The estimated capture time places the sunlit hemisphere on the globe.
+
+00:00:08.000 --> 00:00:14.000
+The initial heatmap shows where LunarGloc will search for the spacecraft.
+
+00:00:15.000 --> 00:00:23.000
+Monte Carlo sampling draws candidate poses.
+The query crop and the rendered terrain appear side by side.
+
+00:00:26.750 --> 00:00:33.000
+Guided search tests nearby poses and updates the heatmap.
+
+00:00:37.000 --> 00:00:44.000
+LunarGloc refines the camera pose and displays its estimated
+position, orientation, and processing time.
+
+00:00:49.333 --> 00:00:56.000
+Tracking begins. The original footage, query crop, and live render
+advance together. Matching features share the same color.
+
+00:00:58.000 --> 00:01:05.000
+The cyan line traces the estimated flight path.
+Amber arrows mark the camera footprint on the lunar surface.
