@@ -96,6 +96,8 @@ h1, h2, h3, p, dl, dt, dd, figure { margin: 0; }
   font-weight: 540; margin-top: .25rem;
 }
 .section-copy { color: var(--muted); font-size: 1rem; line-height: 1.63; max-width: 44rem; }
+.flyby-film video { display: block; width: 100%; height: auto; background: #101316; border-radius: .45rem; }
+.flyby-film figcaption { margin-top: .75rem; color: var(--muted); font-size: .9rem; line-height: 1.55; }
 .pipeline-figure {
   padding: clamp(.65rem, 2vw, 1.85rem); border: 1px solid var(--line);
   background: #fff; border-radius: .45rem;
@@ -127,7 +129,7 @@ h1, h2, h3, p, dl, dt, dd, figure { margin: 0; }
   .pipeline-steps { gap: 1.15rem; }
 }
 @media (max-width: 670px) {
-  .nav-row { min-height: 3.4rem; }
+  .nav-row { min-height: 3.4rem; flex-wrap: wrap; padding-block: .6rem; }
   .site-nav { gap: .95rem; }
   .site-nav a { font-size: .82rem; }
   .masthead, .section-head { grid-template-columns: 1fr; }
