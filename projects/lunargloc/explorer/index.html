@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f8f4">
-  <meta name="description" content="Explore the LunarGloc5k image collection, replay LunarGloc searches, and see how rendering guides lunar spacecraft localization.">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="LunarGloc estimates a lunar orbiter’s pose from a single surface image. Explore the method, 5,000 LRO images and a Blue Ghost Mission 1 flyby.">
   <meta property="og:title" content="LunarGloc · Direct Lunar Global Localization">
   <meta property="og:description" content="Explore real orbital images on a rotating Moon and replay a spacecraft localization search.">
   <title>LunarGloc · Direct Lunar Global Localization</title>
@@ -22,68 +22,76 @@
     <div class="site-wrap nav-row">
       <a class="brand" href="#main"><span class="brand-mark" aria-hidden="true"></span>LunarGloc</a>
       <nav class="site-nav" aria-label="Page sections">
-        <a href="#blue-ghost-flyby">Flyby</a>
-        <a href="#dataset">Dataset</a>
-        <a href="#demo">Demo</a>
-        <a href="#pipeline">Pipeline</a>
+        <a href="#tldr">TL;DR</a><a href="#motivation">Motivation</a><a href="#pipeline">Pipeline</a><a href="#dataset">LunarGloc5k</a><a href="#demo">Demos</a><a href="#blue-ghost-flyby">Flyby</a>
       </nav>
     </div>
   </header>
   <main id="main">
-    <nav class="site-wrap paper-links" aria-label="Related project pages">
-      <a href="../../../index.html#research">Homepage research</a>
-    </nav>
     <div class="masthead site-wrap">
       <div class="mast-title">
         <h1>LunarGloc</h1>
         <p class="paper-title">Direct Lunar Global Localization<br class="desktop-break"> with Renderer in the Loop</p>
       </div>
       <div class="mast-authorship">
-        <p class="authors"><span><a href="https://ckchng.github.io/">Chee-Kheng Chng</a><sup>1,*</sup></span><span>Sarah Dickinson<sup>1</sup></span><span>Ono Tatsuharu<sup>2</sup></span><span>Marcus Märtens<sup>3</sup></span><span>Yasuko Kasai<sup>3</sup></span><span>Yukihiro Takahashi<sup>2</sup></span><span>Tat-Jun Chin<sup>1</sup></span></p>
+        <p class="authors"><span><a href="https://ckchng.github.io/">Chee-Kheng Chng</a><sup>1,*,†</sup></span><span>Sarah Dickinson<sup>1,*</sup></span><span>Ono Tatsuharu<sup>2</sup></span><span>Marcus Märtens<sup>3</sup></span><span>Yasuko Kasai<sup>3</sup></span><span>Yukihiro Takahashi<sup>2</sup></span><span>Tat-Jun Chin<sup>1</sup></span></p>
         <p class="affiliations"><span><sup>1</sup> Australian Institute for Machine Learning, Adelaide University</span><span><sup>2</sup> Hokkaido University</span><span><sup>3</sup> Institute of Science Tokyo</span></p>
-        <div class="paper-links"><a class="paper-link" href="https://arxiv.org/abs/2611.36614">Read the paper</a><a href="#citation">BibTeX</a><a href="mailto:chngcheekheng@gmail.com">* Corresponding author</a></div>
+        <p class="contribution">* Chee-Kheng Chng and Sarah Dickinson contributed equally.</p>
+        <div class="paper-links"><a class="paper-link" href="https://arxiv.org/abs/2611.36614">Read the paper</a><a href="#citation">BibTeX</a><a href="mailto:chngcheekheng@gmail.com">† Corresponding author</a></div>
       </div>
     </div>
-    <section class="feature" id="blue-ghost-flyby" aria-labelledby="blue-ghost-title">
+    <section class="feature summary" id="tldr" aria-labelledby="tldr-title">
       <div class="site-wrap">
-        <div class="section-head">
-          <h2 id="blue-ghost-title">Blue Ghost Mission 1 flyby</h2>
-          <p class="section-copy">LunarGloc uses the terrain inside the amber box to estimate the spacecraft’s position and camera orientation. Tracking begins at 0:49, when the cyan flight path and camera footprint appear below the footage.</p>
+        <h2 id="tldr-title">TL;DR</h2>
+        <div class="summary-layout">
+          <dl class="summary-points">
+            <div><dt>What is LunarGloc?</dt><dd>To our knowledge, LunarGloc is the first <strong>direct image-based global localisation method for a lunar orbiter</strong>. From one photograph of the surface, it estimates the spacecraft’s position and camera orientation.</dd></div>
+            <div><dt>Why use the whole image?</dt><dd>Some regions have few craters, and shadows can hide the rims of others. Even when a crater is detected, a small error in its fitted ellipse can lead to the wrong catalogue match. <a href="#motivation">See the crater examples</a>.</dd></div>
+            <div><dt>How does it work?</dt><dd>LunarGloc renders candidate views of the terrain, uses matching image patches to guide the search, and recovers the camera pose from the best view. <a href="#pipeline">Explore the pipeline</a>.</dd></div>
+            <div><dt>Where was it evaluated?</dt><dd>On <a href="#dataset">LunarGloc5k</a>, a benchmark of 5,000 real orbital images, and on footage from the <a href="#blue-ghost-flyby">Blue Ghost Mission 1 flyby</a>.</dd></div>
+          </dl>
+          <figure class="matching-example">
+            <div class="image-pair">
+              <div><img width="480" height="480" src="query-f0288.webp" alt="Orbital photograph of shadowed lunar terrain with coloured patch markers."><span>Orbital image</span></div>
+              <div><img width="480" height="480" src="render-f0288.webp" alt="Rendered view of the same terrain with corresponding coloured patch markers."><span>Matched render</span></div>
+            </div>
+            <figcaption><b>Finding the same terrain from orbit.</b> Matching colours identify corresponding patches in the photograph and the rendered view. <a href="https://arxiv.org/pdf/2611.36614#page=1">Figure 1</a>.</figcaption>
+          </figure>
         </div>
-        <figure class="flyby-film">
-          <video controls playsinline preload="none" width="1920" height="1080" aria-labelledby="blue-ghost-title" poster="/assets/research/blue-ghost-mission-1.webp?v=ccc6f3ac0e0e">
-            <source src="/assets/research/blue-ghost-mission-1.mp4?v=ed56974e6083" type="video/mp4">
-            <track kind="captions" src="/assets/research/blue-ghost-mission-1.vtt" srclang="en" label="English">
-          </video>
-          <figcaption>Flight footage courtesy of Firefly Aerospace. <a class="figure-open" href="/assets/research/blue-ghost-mission-1.mp4?v=ed56974e6083" download>Download MP4</a></figcaption>
-        </figure>
       </div>
     </section>
-    <section class="feature atlas" id="dataset" aria-labelledby="dataset-title">
+    <section class="feature" id="motivation" aria-labelledby="motivation-title">
       <div class="site-wrap">
         <div class="section-head">
-          <div><p class="section-label">Dataset</p><h2 id="dataset-title">LunarGloc5k</h2></div>
-          <p class="section-copy">Explore 5,000 images from the Lunar Reconnaissance Orbiter’s Wide Angle Camera. The globe shows sunlight at the reference time for each image’s phase. The shadowed terrain stays visible as you rotate.</p>
+          <h2 id="motivation-title">Why crater matching can fail</h2>
+          <p class="section-copy">Crater-based navigation detects rims, fits ellipses and matches their arrangement to a lunar crater catalogue. Two things can go wrong before the spacecraft’s pose is estimated.</p>
         </div>
-        <div id="dataset-globe"></div>
-        <noscript><p>The interactive globe uses JavaScript. The <a href="assets/coverage.webp">dataset coverage figure</a> shows image locations across the Moon.</p></noscript>
-      </div>
-    </section>
-    <section class="feature demos" id="demo" aria-labelledby="demo-title">
-      <div class="site-wrap">
-        <div class="section-head">
-          <div><p class="section-label">Demo</p><h2 id="demo-title">LunarGloc in action</h2></div>
-          <p class="section-copy">Compare guided and unguided searches on the same orbital image, then follow the proposal density as LunarGloc searches a 180° × 180° region. All five examples are recordings from the supplementary material.</p>
+        <div class="evidence-grid">
+          <figure>
+            <h3>Too few visible craters</h3>
+            <p class="figure-intro">Lunar maria are smooth plains with relatively few craters. Near the poles, low sunlight can leave much of the terrain in shadow. Either condition can leave too few identifiable rims for a reliable match.</p>
+            <div class="image-pair">
+              <div><img loading="lazy" width="487" height="487" src="mare-site-2.webp" alt="Lunar plain crossed by a winding ridge, with few visible crater rims."><span>Lunar mare</span></div>
+              <div><img loading="lazy" width="487" height="487" src="south-pole-site-6.webp" alt="South polar terrain with long shadows obscuring parts of crater rims."><span>South polar region</span></div>
+            </div>
+            <figcaption>Two real WAC images from sites 2 and 6 in <a href="https://arxiv.org/pdf/2611.36614#page=14">Supplementary Figure S1</a>.</figcaption>
+          </figure>
+          <figure>
+            <h3>An uncertain rim gives an uncertain ellipse</h3>
+            <p class="figure-intro">A detector can find a crater while its rim is only partly visible. A small change in the inferred centre, axes or orientation alters the ellipse passed to the catalogue matcher.</p>
+            <div class="image-pair">
+              <div><a href="ellipse-f0786.webp" aria-label="Enlarge the first ellipse-fitting example"><img loading="lazy" width="960" height="960" src="ellipse-f0786.webp" alt="A detected crater with a bright, indistinct rim. The red fitted ellipse extends beyond the blue ground truth."></a></div>
+              <div><a href="ellipse-f0884.webp" aria-label="Enlarge the second ellipse-fitting example"><img loading="lazy" width="960" height="960" src="ellipse-f0884.webp" alt="A partially shadowed crater with an offset between its red fitted ellipse and blue ground truth."></a></div>
+            </div>
+            <figcaption>Green boxes mark detections. Red ellipses show the fits and blue ellipses show ground truth. The insets enlarge the disagreement. <a href="https://arxiv.org/pdf/2611.36614#page=2">Figure 2</a>.</figcaption>
+          </figure>
         </div>
-        <div id="search-demos"></div>
-        <noscript><p>The recorded search players use JavaScript. Enable it to step through the candidate views and proposal densities.</p></noscript>
       </div>
     </section>
     <section class="feature pipeline" id="pipeline" aria-labelledby="pipeline-title">
       <div class="site-wrap">
         <div class="section-head">
-          <div><p class="section-label">Pipeline</p><h2 id="pipeline-title">From image to pose</h2></div>
-          <p class="section-copy">LunarGloc samples possible camera positions, renders the terrain from each one, and uses matches with the orbital photograph to choose where to look next.</p>
+          <div><p class="section-label">Pipeline</p><h2 id="pipeline-title">From one image to a camera pose</h2></div>
+          <p class="section-copy">Ridges, peaks and shadow boundaries all provide evidence. LunarGloc compares the photograph with views rendered from a lunar elevation model under the same illumination.</p>
         </div>
         <figure class="pipeline-figure">
           <img src="assets/method.webp" width="2322" height="1343" loading="lazy" alt="LunarGloc pipeline. A renderer synthesizes a view at a sampled camera position. DINOv2 and VLAD score global appearance, while a 2D similarity transform measures local patch agreement. Both update the proposal density, and the fitted transform guides the next camera position.">
@@ -94,6 +102,41 @@
           <div><dt>Match and guide</dt><dd>Compare the full views using DINOv2 and VLAD. Fit a 2D transform to corresponding patches. Their agreement updates the density, and their displacement guides the next render.</dd></div>
           <div><dt>Recover the pose</dt><dd>Match SIFT features in the query and the selected render. Project the rendered features onto the terrain and use their 3D positions to estimate camera position and orientation with PnP.</dd></div>
         </dl>
+      </div>
+    </section>
+    <section class="feature atlas" id="dataset" aria-labelledby="dataset-title">
+      <div class="site-wrap">
+        <div class="section-head">
+          <div><p class="section-label">Real-data evaluation</p><h2 id="dataset-title">LunarGloc5k</h2></div>
+          <p class="section-copy">LunarGloc5k pairs 5,000 real images from the Lunar Reconnaissance Orbiter’s Wide Angle Camera with ground-truth camera poses. Rotate the Moon and select an image to explore its altitude, location and phase illumination.</p>
+        </div>
+        <div id="dataset-globe"></div>
+        <noscript><p>The interactive globe uses JavaScript. The <a href="assets/coverage.webp">dataset coverage figure</a> shows image locations across the Moon.</p></noscript>
+      </div>
+    </section>
+    <section class="feature demos" id="demo" aria-labelledby="demo-title">
+      <div class="site-wrap">
+        <div class="section-head">
+          <div><p class="section-label">LunarGloc5k demos</p><h2 id="demo-title">Guided search in action</h2></div>
+          <p class="section-copy">Compare guided and unguided searches on the same orbital image, then follow the proposal density as LunarGloc searches a 180° × 180° region. All five examples are recordings from the supplementary material.</p>
+        </div>
+        <div id="search-demos"></div>
+        <noscript><p>The recorded search players use JavaScript. Enable it to step through the candidate views and proposal densities.</p></noscript>
+      </div>
+    </section>
+    <section class="feature" id="blue-ghost-flyby" aria-labelledby="blue-ghost-title">
+      <div class="site-wrap">
+        <div class="section-head">
+          <div><p class="section-label">Real-data evaluation</p><h2 id="blue-ghost-title">Blue Ghost Mission 1 flyby</h2></div>
+          <p class="section-copy">On footage from Firefly Aerospace’s Blue Ghost Mission 1, LunarGloc estimates the camera pose from the terrain inside the amber box. At 0:49, tracking begins. The cyan line traces the estimated flight path and amber arrows mark the camera footprint.</p>
+        </div>
+        <figure class="flyby-film">
+          <video controls playsinline preload="none" width="1920" height="1080" aria-labelledby="blue-ghost-title" poster="/assets/research/blue-ghost-mission-1.webp?v=ccc6f3ac0e0e">
+            <source src="/assets/research/blue-ghost-mission-1.mp4?v=ed56974e6083" type="video/mp4">
+            <track kind="captions" src="/assets/research/blue-ghost-mission-1.vtt" srclang="en" label="English">
+          </video>
+          <figcaption>Flight footage courtesy of Firefly Aerospace. <a class="figure-open" href="/assets/research/blue-ghost-mission-1.mp4?v=ed56974e6083" download>Download MP4</a></figcaption>
+        </figure>
       </div>
     </section>
     <div class="citation-block site-wrap">
@@ -110,7 +153,7 @@
 }</code></pre></div></details>
     </div>
   </main>
-  <footer class="site-wrap site-footer"><a class="brand" href="#main"><span class="brand-mark" aria-hidden="true"></span>LunarGloc</a><p>Moon texture from the <a href="https://svs.gsfc.nasa.gov/4720/">NASA Scientific Visualization Studio</a>. Orbital imagery from NASA / GSFC / Arizona State University.</p></footer>
+  <footer class="site-wrap site-footer"><a class="brand" href="#main"><span class="brand-mark" aria-hidden="true"></span>LunarGloc</a><p><a href="https://ckchng.github.io/#research">Homepage research</a> · Moon texture from the <a href="https://svs.gsfc.nasa.gov/4720/">NASA Scientific Visualization Studio</a>. Orbital imagery from NASA / GSFC / Arizona State University.</p></footer>
   <script>
     document.querySelector('a[href="#citation"]').addEventListener('click', () => {
       document.getElementById('citation').open = true;

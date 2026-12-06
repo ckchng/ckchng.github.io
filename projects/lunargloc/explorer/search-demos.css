@@ -1,7 +1,7 @@
 #search-demos {
-  color: #1a2925;
-  --demo-line: #ced9d2;
-  --demo-muted: #465e54;
+  color: #eff3f0;
+  --demo-line: #343a36;
+  --demo-muted: #b9c3bc;
 }
 
 #search-demos .demo-examples {
@@ -35,11 +35,11 @@
 }
 
 #search-demos .demo-options button {
-  border: 1px solid #acbeb1;
+  border: 1px solid #56635b;
   border-radius: 0.35rem;
   padding: 0.55rem 0.7rem;
-  color: #29443a;
-  background: #fff;
+  color: #e9f1ec;
+  background: #111511;
   font: inherit;
   font-size: 0.84rem;
   font-weight: 550;
@@ -49,13 +49,13 @@
 }
 
 #search-demos .demo-options button:hover {
-  border-color: #45775f;
+  border-color: #a7cfb7;
 }
 
 #search-demos .demo-options button[aria-pressed="true"] {
   color: #fff;
-  background: #215e50;
-  border-color: #215e50;
+  background: #2b674f;
+  border-color: #2b674f;
 }
 
 #search-demos .demo-summary {
@@ -106,7 +106,7 @@
 
 #search-demos .demo-outcomes dd {
   margin: 0 0 0.22rem;
-  color: #203b2e;
+  color: #e5f1e8;
   font-size: clamp(1.3rem, 2.2vw, 2rem);
   font-weight: 550;
   line-height: 1;
@@ -118,7 +118,7 @@
   overflow: hidden;
   border: 1px solid var(--demo-line);
   border-radius: 0.4rem;
-  background: #fff;
+  background: #111511;
 }
 
 #search-demos iframe {
@@ -140,7 +140,7 @@
 #search-demos .demo-footer p {margin: 0;}
 
 #search-demos .demo-footer a {
-  color: #245d4d;
+  color: #b8edcc;
   font-size: 0.86rem;
   font-weight: 600;
   text-underline-offset: 0.18em;
