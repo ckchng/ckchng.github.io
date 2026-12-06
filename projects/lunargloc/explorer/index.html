@@ -9,12 +9,12 @@
   <meta property="og:description" content="Explore real orbital images on a rotating Moon and replay a spacecraft localization search.">
   <title>LunarGloc · Direct Lunar Global Localization</title>
   <link rel="icon" href="assets/moon.webp" type="image/webp">
-  <link rel="stylesheet" href="style.css?v=52ccbfdb45">
-  <link rel="stylesheet" href="globe.css">
-  <link rel="stylesheet" href="search-demos.css?v=3244df8e87">
+  <link rel="stylesheet" href="style.css?v=db5ac78093">
+  <link rel="stylesheet" href="globe.css?v=ddd169fdaa">
+  <link rel="stylesheet" href="search-demos.css?v=219d359121">
   <script defer src="assets/globe/catalog.js"></script>
-  <script defer src="globe.js"></script>
-  <script defer src="search-demos.js?v=12758d4b42"></script>
+  <script defer src="globe.js?v=fb0b8450a0"></script>
+  <script defer src="search-demos.js?v=08ff18a988"></script>
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to the project</a>
@@ -45,8 +45,8 @@
         <div class="summary-layout">
           <dl class="summary-points">
             <div><dt>What is LunarGloc?</dt><dd>To our knowledge, LunarGloc is the first <strong>direct image-based global localisation method for a lunar orbiter</strong>. From one photograph of the surface, it estimates the spacecraft’s position and camera orientation.</dd></div>
-            <div><dt>Why use the whole image?</dt><dd>Some regions have few craters, and shadows can hide the rims of others. Even when a crater is detected, a small error in its fitted ellipse can lead to the wrong catalogue match. <a href="#motivation">See the crater examples</a>.</dd></div>
-            <div><dt>How does it work?</dt><dd>LunarGloc renders candidate views of the terrain, uses matching image patches to guide the search, and recovers the camera pose from the best view. <a href="#pipeline">Explore the pipeline</a>.</dd></div>
+            <div><dt>Why use the whole image?</dt><dd><strong>Crater-based methods</strong> need enough visible rims to match against a catalogue. Some regions have few craters, shadows can hide their rims, and an imprecise ellipse fit can produce a false match. LunarGloc can also recognise terrain by its ridges, peaks and shadows. <a href="#motivation">See the crater examples</a>.</dd></div>
+            <div><dt>How does it work?</dt><dd>LunarGloc keeps a <strong>renderer in the loop</strong>. It renders the terrain from a candidate camera pose, compares that view with the orbital image, and uses matching patches to guide where it renders next. Feature matches in the best view yield the final camera pose. <a href="#pipeline">Explore the pipeline</a>.</dd></div>
             <div><dt>Where was it evaluated?</dt><dd>On <a href="#dataset">LunarGloc5k</a>, a benchmark of 5,000 real orbital images, and on footage from the <a href="#blue-ghost-flyby">Blue Ghost Mission 1 flyby</a>.</dd></div>
           </dl>
           <figure class="matching-example">
@@ -70,21 +70,29 @@
             <h3>Too few visible craters</h3>
             <p class="figure-intro">Lunar maria are smooth plains with relatively few craters. Near the poles, low sunlight can leave much of the terrain in shadow. Either condition can leave too few identifiable rims for a reliable match.</p>
             <div class="image-pair">
-              <div><img loading="lazy" width="487" height="487" src="mare-site-2.webp" alt="Lunar plain crossed by a winding ridge, with few visible crater rims."><span>Lunar mare</span></div>
-              <div><img loading="lazy" width="487" height="487" src="south-pole-site-6.webp" alt="South polar terrain with long shadows obscuring parts of crater rims."><span>South polar region</span></div>
+              <div><img loading="lazy" width="480" height="480" src="mare-wac.webp" alt="A winding ridge crosses a smooth lunar plain with few visible crater rims."><span>Lunar mare</span></div>
+              <div><img loading="lazy" width="480" height="480" src="south-pole-wac.webp" alt="Long shadows hide much of the terrain around a sunlit crater rim."><span>South polar region</span></div>
             </div>
-            <figcaption>Two real WAC images from sites 2 and 6 in <a href="https://arxiv.org/pdf/2611.36614#page=14">Supplementary Figure S1</a>.</figcaption>
+            <figcaption>Wide Angle Camera observations from <a href="https://arxiv.org/pdf/2611.36614#page=14">Supplementary Figure S1</a>.</figcaption>
           </figure>
           <figure>
             <h3>An uncertain rim gives an uncertain ellipse</h3>
             <p class="figure-intro">A detector can find a crater while its rim is only partly visible. A small change in the inferred centre, axes or orientation alters the ellipse passed to the catalogue matcher.</p>
             <div class="image-pair">
-              <div><a href="ellipse-f0786.webp" aria-label="Enlarge the first ellipse-fitting example"><img loading="lazy" width="960" height="960" src="ellipse-f0786.webp" alt="A detected crater with a bright, indistinct rim. The red fitted ellipse extends beyond the blue ground truth."></a></div>
-              <div><a href="ellipse-f0884.webp" aria-label="Enlarge the second ellipse-fitting example"><img loading="lazy" width="960" height="960" src="ellipse-f0884.webp" alt="A partially shadowed crater with an offset between its red fitted ellipse and blue ground truth."></a></div>
+              <div><a href="ellipse-bright.webp" aria-label="Enlarge the bright-rim example"><img loading="lazy" width="1200" height="1200" src="ellipse-bright.webp" alt="A detected crater with a bright, indistinct rim. The red fitted ellipse extends beyond the blue ground truth."></a></div>
+              <div><a href="ellipse-shadow.webp" aria-label="Enlarge the shadowed-rim example"><img loading="lazy" width="1200" height="1200" src="ellipse-shadow.webp" alt="A partially shadowed crater with an offset between its red fitted ellipse and blue ground truth."></a></div>
             </div>
             <figcaption>Green boxes mark detections. Red ellipses show the fits and blue ellipses show ground truth. The insets enlarge the disagreement. <a href="https://arxiv.org/pdf/2611.36614#page=2">Figure 2</a>.</figcaption>
           </figure>
         </div>
+        <figure class="ellipse-result">
+          <figcaption>
+            <h3>How does ellipse fit affect position accuracy?</h3>
+            <p>When the fitted crater ellipses overlap poorly with ground truth, STELLA-LFM frequently places the camera at least 100 km from its true position. Closer fits are more likely to yield an accurate position.</p>
+            <p>The histogram groups images by mean ellipse intersection over union (IoU). Within each group, the orange curve shows the share with position error ≤ 10 km and the red curve shows the share with error ≥ 100 km. <a href="https://arxiv.org/pdf/2611.36614#page=8">Figure 8</a>.</p>
+          </figcaption>
+          <a href="ellipse-iou-position-error.webp" aria-label="Enlarge the ellipse IoU and position accuracy graph"><img loading="lazy" width="2418" height="1482" src="ellipse-iou-position-error.webp" alt="STELLA-LFM position estimates within 10 km are rare at low mean ellipse IoU. In the highest IoU bins, successes are more frequent and errors of at least 100 km are rare."></a>
+        </figure>
       </div>
     </section>
     <section class="feature pipeline" id="pipeline" aria-labelledby="pipeline-title">
@@ -104,11 +112,11 @@
         </dl>
       </div>
     </section>
-    <section class="feature atlas" id="dataset" aria-labelledby="dataset-title">
+    <section class="feature" id="dataset" aria-labelledby="dataset-title">
       <div class="site-wrap">
         <div class="section-head">
           <div><p class="section-label">Real-data evaluation</p><h2 id="dataset-title">LunarGloc5k</h2></div>
-          <p class="section-copy">LunarGloc5k pairs 5,000 real images from the Lunar Reconnaissance Orbiter’s Wide Angle Camera with ground-truth camera poses. Rotate the Moon and select an image to explore its altitude, location and phase illumination.</p>
+          <p class="section-copy">LunarGloc5k contains 5,000 images constructed from observations acquired by the Wide Angle Camera (WAC) aboard NASA’s Lunar Reconnaissance Orbiter (LRO). Each image has a ground-truth camera pose. Rotate the Moon and select a dot to explore an image and its location.</p>
         </div>
         <div id="dataset-globe"></div>
         <noscript><p>The interactive globe uses JavaScript. The <a href="assets/coverage.webp">dataset coverage figure</a> shows image locations across the Moon.</p></noscript>
@@ -118,7 +126,7 @@
       <div class="site-wrap">
         <div class="section-head">
           <div><p class="section-label">LunarGloc5k demos</p><h2 id="demo-title">Guided search in action</h2></div>
-          <p class="section-copy">Compare guided and unguided searches on the same orbital image, then follow the proposal density as LunarGloc searches a 180° × 180° region. All five examples are recordings from the supplementary material.</p>
+          <p class="section-copy">Step through recordings from the supplementary material. Compare how many renders guided and unguided search need, or watch guided search locate an image across a larger area.</p>
         </div>
         <div id="search-demos"></div>
         <noscript><p>The recorded search players use JavaScript. Enable it to step through the candidate views and proposal densities.</p></noscript>

@@ -4,8 +4,8 @@
   if (!host) return;
 
   const regional = [
-    { file: "r17.html", name: "Southern high latitudes", id: "R17", guided: 9, unguided: 68, accepted: 8, error: 96.8 },
-    { file: "r38.html", name: "Equatorial terrain", id: "R38", guided: 10, unguided: 72, accepted: 9, error: 38.4 }
+    { file: "r17.html", name: "Southern high latitudes", guided: 9, unguided: 68, accepted: 8, error: 96.8 },
+    { file: "r38.html", name: "Equatorial terrain", guided: 10, unguided: 72, accepted: 9, error: 38.4 }
   ];
   const hemisphere = [
     { file: "hemisphere-1.html", name: "Southern low latitudes", id: "F0319", guided: 10, accepted: 9, error: 227.3 },
@@ -14,9 +14,14 @@
   ];
 
   host.innerHTML = `
-    <div class="demo-examples" aria-label="Select a recorded search">
-      <fieldset><legend>45° × 45° · Guided and unguided</legend><div class="demo-options" data-group="regional"></div></fieldset>
-      <fieldset><legend>180° × 180° · Guided search</legend><div class="demo-options" data-group="hemisphere"></div></fieldset>
+    <div class="demo-examples">
+      <fieldset><legend>Choose a search area</legend>
+        <div class="demo-areas">
+          <button type="button" data-area="regional" aria-pressed="true"><strong>45° × 45°</strong><span>Compare guided and unguided search · 2 examples</span></button>
+          <button type="button" data-area="hemisphere" aria-pressed="false"><strong>180° × 180°</strong><span>Explore guided search · 3 examples</span></button>
+        </div>
+      </fieldset>
+      <fieldset><legend>Choose an orbital image</legend><div class="demo-options" data-group="regional"></div><div class="demo-options" data-group="hemisphere" hidden></div></fieldset>
     </div>
     <div class="demo-summary">
       <div class="demo-heading"><h3 data-search-title></h3><p data-search-description></p></div>
@@ -44,7 +49,7 @@
       button.setAttribute("aria-pressed", String(choice === example));
     }
     const paired = "unguided" in example;
-    field("search-title").textContent = example.name + " · " + example.id;
+    field("search-title").textContent = example.id ? example.name + " · " + example.id : example.name;
     field("search-description").textContent = paired
       ? "Both runs start from the same reference images. Step through them together to compare where each method renders next."
       : "Follow the proposal density across a 180° × 180° search region. The red circle marks the true camera location.";
@@ -68,7 +73,7 @@
       fullSizeUrl = URL.createObjectURL(new Blob([embedded], {type: "text/html;charset=utf-8"}));
       expand.href = fullSizeUrl;
     } else {
-      const url = "assets/demos/" + example.file + "?v=dark-1";
+      const url = "assets/demos/" + example.file + (paired ? "?v=terrain-titles" : "?v=dark-1");
       frame.src = url;
       expand.href = url;
     }
@@ -98,5 +103,23 @@
   });
   addChoices("regional", regional);
   addChoices("hemisphere", hemisphere);
+  const lastSelected = { regional: regional[0], hemisphere: hemisphere[0] };
+  let activeArea = "regional";
+  const areaButtons = host.querySelectorAll("[data-area]");
+  for (const button of areaButtons) {
+    button.addEventListener("click", () => {
+      const area = button.dataset.area;
+      if (area === activeArea) return;
+      lastSelected[activeArea] = currentExample;
+      activeArea = area;
+      for (const choice of areaButtons) {
+        choice.setAttribute("aria-pressed", String(choice === button));
+      }
+      for (const group of host.querySelectorAll("[data-group]")) {
+        group.hidden = group.dataset.group !== area;
+      }
+      switchExample(lastSelected[area]);
+    });
+  }
   switchExample(regional[0]);
 })();

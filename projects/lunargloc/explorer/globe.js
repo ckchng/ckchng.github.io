@@ -20,7 +20,7 @@
   const highest = rows.reduce((max, row) => Math.max(max, row[3]), -Infinity);
   const idToIndex = new Map(rows.map((row, index) => [row[0], index]));
   let selected = idToIndex.get("global_A_WAC643_M1339036948CC_F0722") ?? 0;
-  let lightingIndex = selected;
+  let lightingIndex = -1;
   let hover = -1;
   let hoverTimer;
   let displayed = [];
@@ -36,7 +36,7 @@
   root.innerHTML = `
     <div class="lg-globe">
       <div class="lg-stage">
-        <div class="lg-stage-bar"><span class="lg-eyebrow">LunarGloc5k atlas</span>
+        <div class="lg-stage-bar"><span class="lg-eyebrow">Image locations</span>
           <div class="lg-tools" role="group" aria-label="Globe view controls">
             <button type="button" data-view="minus" aria-label="Zoom out" title="Zoom out">−</button>
             <button type="button" data-view="plus" aria-label="Zoom in" title="Zoom in">+</button>
@@ -51,7 +51,7 @@
         </div>
         <div class="lg-stage-foot">
           <section class="lg-lighting" aria-labelledby="lg-light-title">
-            <div class="lg-light-heading"><h3 id="lg-light-title"></h3><p>Reference time <time class="lg-light-utc"></time></p></div>
+            <h3 id="lg-light-title">Sun angles at the image centre</h3>
             <dl class="lg-light-angles">
               <div><dt>Image</dt><dd class="lg-light-id"></dd></div>
               <div><dt>Sun elevation</dt><dd class="lg-light-elevation"></dd></div>
@@ -98,7 +98,6 @@
   const openPhoto = get(".lg-open-photo");
   const viewer = get(".lg-viewer");
   const fullFrame = get(".lg-full-frame");
-  const lightTime = get(".lg-light-utc");
   let photoIndex = -1;
   let photo;
   const neighbors = get(".lg-neighbors");
@@ -336,13 +335,9 @@
     Math.abs(value).toFixed(2) + "° " + (value < 0 ? negative : positive);
 
   function showIllumination(index) {
-    if (lightingIndex === index && lightTime.dateTime) return;
+    if (lightingIndex === index) return;
     lightingIndex = index;
     const light = rows[index][5];
-    const phase = catalog.phases[light.phase];
-    get("#lg-light-title").textContent = "Phase " + light.phase + " illumination";
-    lightTime.dateTime = phase.utc;
-    lightTime.textContent = phase.utc.replace("T", " ").replace("Z", " UTC");
     get(".lg-light-id").textContent = compactId(rows[index][0]);
     get(".lg-light-elevation").textContent = light.elevation.toFixed(2) + "°";
     get(".lg-light-azimuth").textContent = (Number(light.azimuth.toFixed(2)) % 360).toFixed(2) + "°";
