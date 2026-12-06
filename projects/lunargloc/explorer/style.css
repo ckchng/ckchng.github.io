@@ -28,10 +28,8 @@ a:hover { color: white; }
 .skip-link { position: absolute; left: 1rem; top: 1rem; z-index: 3; background: #101410; padding: .5rem; }
 .skip-link:not(:focus) { clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
 .site-header { border-bottom: 1px solid var(--line); }
-.nav-row,.site-nav,.brand,.paper-links,.site-footer { display: flex; align-items: center; }
-.nav-row { min-height: 3.5rem; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1.25rem; padding-block: .65rem; }
-.brand { font-weight: 660; gap: .55rem; text-decoration: none; color: var(--ink); width: fit-content; letter-spacing: -.04em; }
-.brand-mark { width: 1.25rem; height: 1.25rem; border: 1px solid var(--mint); border-radius: 50%; box-shadow: inset .32rem -.09rem 0 -.02rem var(--mint); }
+.nav-row,.site-nav,.paper-links,.site-footer { display: flex; align-items: center; }
+.nav-row { min-height: 3.5rem; padding-block: .65rem; }
 .site-nav { flex-wrap: wrap; gap: .25rem clamp(.7rem,2vw,2rem); }
 .site-nav a { text-decoration: none; color: var(--muted); font-size: .875rem; }
 .site-nav a:hover { color: var(--ink); text-decoration: underline; }
@@ -85,8 +83,8 @@ section.summary { padding-top: clamp(1.6rem,3vw,2.8rem); }
 #citation summary { cursor: pointer; font-weight: 600; }
 #citation summary span { margin-left: .5rem; color: var(--muted); font: .82em monospace; }
 .cite-inner { padding: .8rem 0; } .cite-inner pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .84rem; }
-.site-footer { justify-content: space-between; gap: 1rem 2rem; border-top: 1px solid var(--line); padding-block: 1.2rem; }
-.site-footer p { text-align: right; color: var(--muted); font-size: .83rem; }
+.site-footer { border-top: 1px solid var(--line); padding-block: 1.2rem; }
+.site-footer p { color: var(--muted); font-size: .83rem; }
 @media(max-width: 800px) {
   .masthead,.section-head,.summary-layout { gap: 1.2rem 1.5rem; }
   .authors { font-size: .91rem; }
@@ -98,7 +96,5 @@ section.summary { padding-top: clamp(1.6rem,3vw,2.8rem); }
   .desktop-break { display: none; }
   .section-head { gap: .75rem; }
   .matching-example { margin-top: .5rem; }
-  .site-footer { flex-direction: column; align-items: start; }
-  .site-footer p { text-align: left; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
