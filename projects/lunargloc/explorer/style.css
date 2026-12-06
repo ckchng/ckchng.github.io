@@ -54,7 +54,7 @@ h3 { font-size: clamp(1.22rem,2vw,1.55rem); line-height: 1.2; font-weight: 565; 
 section.summary { padding-top: clamp(1.6rem,3vw,2.8rem); }
 .summary-layout { display: grid; grid-template-columns: 1.06fr 1fr; align-items: start; gap: clamp(2rem,5vw,5rem); margin-top: 1.4rem; }
 .summary-points { display: grid; gap: 1.35rem; }
-.summary-points dt { font-size: clamp(1.35rem, 1.05rem + .8vw, 1.75rem); line-height: 1.18; letter-spacing: -.035em; font-weight: 650; color: var(--ink); }
+.summary-points dt { font-size: clamp(1.35rem, 2.1vw, 1.75rem); line-height: 1.18; letter-spacing: -.035em; font-weight: 650; color: var(--ink); }
 .summary-points dd,.section-copy,.figure-intro,.pipeline-steps dd { color: var(--muted); line-height: 1.6; }
 .summary-points dd { margin-top: .35rem; }
 .summary-points strong { color: #e4e8e5; font-weight: 560; }
