@@ -68,7 +68,7 @@
       fullSizeUrl = URL.createObjectURL(new Blob([embedded], {type: "text/html;charset=utf-8"}));
       expand.href = fullSizeUrl;
     } else {
-      const url = "assets/demos/" + example.file;
+      const url = "assets/demos/" + example.file + "?v=dark-1";
       frame.src = url;
       expand.href = url;
     }
