@@ -96,12 +96,9 @@
 #lg-viewer-title { overflow-wrap: anywhere; font: .82rem/1.4 "IBM Plex Mono", Consolas, monospace; }
 .lg-full-frame { width: 100%; max-width: 480px; }
 .lg-lighting { padding-bottom: .7rem; margin-bottom: .7rem; border-bottom: 1px solid var(--lg-line); }
-.lg-light-heading,.lg-light-angles { display: flex; align-items: baseline; flex-wrap: wrap; gap: .25rem 1.35rem; }
-.lg-light-heading h3 { color: var(--lg-text); font-size: 1.05rem; line-height: 1.3; font-weight: 600; }
-.lg-light-heading p,.lg-light-angles { font-size: .85rem; }
-.lg-light-utc,.lg-light-angles dd { color: var(--lg-text); font-variant-numeric: tabular-nums; }
-.lg-light-utc { white-space: nowrap; }
-.lg-light-angles { padding-top: .35rem; }
+.lg-lighting h3 { color: var(--lg-text); font-size: 1.05rem; line-height: 1.3; font-weight: 600; }
+.lg-light-angles { display: flex; align-items: baseline; flex-wrap: wrap; gap: .25rem 1.35rem; font-size: .85rem; padding-top: .35rem; }
+.lg-light-angles dd { color: var(--lg-text); font-variant-numeric: tabular-nums; }
 .lg-light-angles > div { display: flex; gap: .35rem; align-items: baseline; }
 @media (hover: none) { .lg-hover-help { display: none; } }
 .lg-close-photo { min-height: 2.25rem; padding: .3rem .8rem; cursor: pointer; }

@@ -6,8 +6,7 @@
 
 #search-demos .demo-examples {
   display: grid;
-  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
-  gap: 1.35rem;
+  gap: 1.2rem;
   padding-block: 0 1.25rem;
   border-bottom: 1px solid var(--demo-line);
 }
@@ -22,8 +21,8 @@
 #search-demos legend {
   margin-bottom: 0.55rem;
   padding: 0;
-  color: var(--demo-muted);
-  font-size: 0.83rem;
+  color: #eff3f0;
+  font-size: 1rem;
   font-weight: 650;
   line-height: 1.45;
 }
@@ -33,6 +32,29 @@
   flex-wrap: wrap;
   gap: 0.4rem;
 }
+
+#search-demos .demo-options[hidden] { display: none; }
+#search-demos .demo-areas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
+#search-demos .demo-areas button {
+  display: grid;
+  align-content: start;
+  gap: .3rem;
+  position: relative;
+  min-width: 0;
+  border: 1px solid #75847a;
+  border-radius: .45rem;
+  color: #f4f5f3;
+  background: #0c100d;
+  padding: 1rem clamp(.85rem, 2vw, 1.5rem);
+  text-align: left;
+  cursor: pointer;
+}
+#search-demos .demo-areas strong { font-size: clamp(1.25rem, 2.6vw, 2rem); line-height: 1.15; letter-spacing: -.045em; padding-right: 1.35rem; }
+#search-demos .demo-areas span { font-size: .9rem; line-height: 1.35; }
+#search-demos .demo-areas button::after { content: ""; position: absolute; top: 1.2rem; right: .85rem; width: .9rem; height: .9rem; border: 2px solid currentColor; border-radius: 50%; }
+#search-demos .demo-areas button:hover { border-color: #b8edcc; }
+#search-demos .demo-areas button[aria-pressed="true"] { color: #0d2115; border-color: #b8edcc; background: #b8edcc; }
+#search-demos .demo-areas button[aria-pressed="true"]::after { background: currentColor; box-shadow: inset 0 0 0 2px #b8edcc; }
 
 #search-demos .demo-options button {
   border: 1px solid #56635b;
@@ -160,6 +182,8 @@
 }
 
 @media (max-width: 430px) {
+  #search-demos .demo-areas { grid-template-columns: 1fr; gap: .5rem; }
+  #search-demos .demo-areas button { padding-block: .8rem; }
   #search-demos .demo-outcomes {gap: 0.35rem;}
   #search-demos .demo-outcomes div {padding-left: 0.5rem;}
   #search-demos .demo-options button {padding: 0.48rem 0.58rem;}

@@ -53,10 +53,10 @@ h3 { font-size: clamp(1.22rem,2vw,1.55rem); line-height: 1.2; font-weight: 565; 
 .summary h2 { font-size: clamp(1.75rem,3.1vw,2.55rem); }
 section.summary { padding-top: clamp(1.6rem,3vw,2.8rem); }
 .summary-layout { display: grid; grid-template-columns: 1.06fr 1fr; align-items: start; gap: clamp(2rem,5vw,5rem); margin-top: 1.4rem; }
-.summary-points { display: grid; gap: .95rem; }
-.summary-points dt { font-weight: 680; color: var(--ink); }
+.summary-points { display: grid; gap: 1.35rem; }
+.summary-points dt { font-size: clamp(1.35rem, 1.05rem + .8vw, 1.75rem); line-height: 1.18; letter-spacing: -.035em; font-weight: 650; color: var(--ink); }
 .summary-points dd,.section-copy,.figure-intro,.pipeline-steps dd { color: var(--muted); line-height: 1.6; }
-.summary-points dd { margin-top: .13rem; }
+.summary-points dd { margin-top: .35rem; }
 .summary-points strong { color: #e4e8e5; font-weight: 560; }
 .section-head { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem,4vw,4rem); align-items: end; margin-bottom: 1.75rem; }
 .section-label { color: var(--mint); text-transform: uppercase; letter-spacing: .10em; font-size: .76rem; font-weight: 620; margin-bottom: .5rem; }
@@ -69,6 +69,9 @@ section.summary { padding-top: clamp(1.6rem,3vw,2.8rem); }
 .evidence-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.3rem clamp(1.5rem,3vw,3.2rem); }
 .evidence-grid figure { display: grid; grid-template-rows: subgrid; grid-row: span 4; row-gap: 0; align-content: start; }
 .evidence-grid .figure-intro { padding-block: .55rem 1.05rem; }
+.ellipse-result { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: center; gap: 1rem clamp(1.5rem, 4vw, 4rem); margin-top: 2rem; border-top: 1px solid var(--line); padding-top: 2rem; }
+.ellipse-result p { color: var(--muted); margin-top: .75rem; }
+.ellipse-result img { width: 100%; background: white; }
 .pipeline-figure img { width: min(100%, 930px); margin: auto; background: white; }
 .pipeline-figure,.flyby-film { margin-inline: auto; }
 .figure-open { margin-left: .25rem; }
@@ -89,7 +92,7 @@ section.summary { padding-top: clamp(1.6rem,3vw,2.8rem); }
   .authors { font-size: .91rem; }
 }
 @media(max-width: 700px) {
-  .masthead,.summary-layout,.section-head,.pipeline-steps,.evidence-grid { grid-template-columns: 1fr; }
+  .masthead,.summary-layout,.section-head,.pipeline-steps,.evidence-grid,.ellipse-result { grid-template-columns: 1fr; }
   .evidence-grid figure { display: block; }
   .masthead { align-items: start; }
   .desktop-break { display: none; }
